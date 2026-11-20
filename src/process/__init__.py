@@ -25,23 +25,42 @@ def graph_degrees(graph):
 def process(dataset, path):
     type_annotated_dataset = [] 
 
+    # for each subgraph
     for i, graph in enumerate(dataset):
+        #count degrees
         graph.degrees = graph_degrees(graph)
 
+        # count 4 graphlets.
         graph.graphlet4 = torch.tensor(graph_graphlets(graph, 4))
-                    
+
+        # count 4 graphlets.
         graph.graphlet5 = torch.tensor(graph_graphlets(graph, 5))
 
+        # EDGE TYPES
+        # graph.edge_attr is a list of list. list with |edge| rows and |edge_attr| columns
+        # i.e. [edges, edge features]
+        # We make a torch of all edges and store them initially with zeros.
         graph.edge_type = torch.zeros(graph.edge_attr.shape[0], dtype=torch.int)
+
+        # we iterate through each row with edge attributes (i.e. for each edge)
         for n_edge, edge in enumerate(graph.edge_attr):
+
+            # We iterate through edge attributes in a row (in an edge)
             for n_attr, attr in enumerate(edge):
+                # only one of the edge attributes is 1, so we map it to its index.
                 if attr > 0:
                     graph.edge_type[n_edge] = n_attr
+            
 
+        # NODE TYPES
+        # makes a torch with n-elements where n is the amount of nodes. 
+        # the values are limited to unique atoms e.g. H=1, C=6, N=7, O=8, F=9. 
         graph.node_type = torch.zeros_like(graph.z)
+
+        # we loop through each val and default the indexing: H=0, C=1, N=2, O=3, F=4. 
         for n_z, z in enumerate(graph.z):
             match z:
-                case 0:
+                case 1: # 
                     graph.node_type[n_z] = 0
                 case 6:
                     graph.node_type[n_z] = 1
@@ -52,6 +71,8 @@ def process(dataset, path):
                 case 9:
                     graph.node_type[n_z] = 4 
 
+        # we have modified node_type, edge_type, degree, graphlet4 and graphlet 5 for each disconnected graph (molecules).
+        # Now we append it to type annotated data set.
         type_annotated_dataset.append(graph)
         if i % round(dataset.len()/100.0) == 0:
             print(f"{(i/dataset.len())*100.0}%")
