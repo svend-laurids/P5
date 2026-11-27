@@ -14,28 +14,28 @@ def load_qm9(format, name, dataset_dir):
     if format != 'PyG' or name != 'QM9':
         return None
 
-    ds = QM9(f'{dataset_dir}/{name}', transform=add_types)
+    dataset = QM9(f'{dataset_dir}/{name}', transform=add_types)
 
     # keep one target, standardised
-    t = cfg.qm9.target
-    y = ds._data.y[:, t:t + 1]
-    ds._data.y = (y - y.mean()) / y.std()
+    target = cfg.qm9.target
+    targetValue = dataset._data.y[:, target:target + 1]
+    dataset._data.y = (targetValue - targetValue.mean()) / targetValue.std()
 
     if cfg.qm9.subset > 0:                        # debugging only
-        ds = ds[:cfg.qm9.subset]
+        dataset = dataset[:cfg.qm9.subset]
 
     # fixed random split, independent of the run seed,
     # so every weight-sharing mode sees the same train/val/test molecules
-    n = len(ds)
-    perm = torch.randperm(n, generator=torch.Generator().manual_seed(0))
-    n_train = int(cfg.dataset.split[0] * n)
-    n_val = int(cfg.dataset.split[1] * n)
+    totalMolecules = len(dataset)
+    perm = torch.randperm(totalMolecules, generator=torch.Generator().manual_seed(0))
+    totalMolecules_train = int(cfg.dataset.split[0] * totalMolecules)
+    totalMolecules_val = int(cfg.dataset.split[1] * totalMolecules)
     splits = {
-        'train_graph_index': perm[:n_train],
-        'val_graph_index': perm[n_train:n_train + n_val],
-        'test_graph_index': perm[n_train + n_val:],
+        'train_graph_index': perm[:totalMolecules_train],
+        'val_graph_index': perm[totalMolecules_train:totalMolecules_train + totalMolecules_val],
+        'test_graph_index': perm[totalMolecules_train + totalMolecules_val:],
     }
     for key, idx in splits.items():
-        set_dataset_attr(ds, key, idx, len(idx))
+        set_dataset_attr(dataset, key, idx, len(idx))
 
-    return ds
+    return dataset
