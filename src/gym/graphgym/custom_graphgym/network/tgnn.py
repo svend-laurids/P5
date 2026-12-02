@@ -1,12 +1,10 @@
 import torch
+import torch.nn as nn
 import torch.nn.functional as F
-
-from torch_geometric.graphgym.config import cfg
-
-import torch_geometric.graphgym.register as register
-from torch_geometric.graphgym.register import register_stage, register_network
-
 from torch_geometric.nn import global_mean_pool
+from torch_geometric.graphgym.config import cfg
+import torch_geometric.graphgym.register as register
+from torch_geometric.graphgym.register import register_stage, register_network, register_head
 
 class TGNNLayer(torch.nn.Module):
     def __init__(self, dim_in, dim_out):
@@ -44,8 +42,56 @@ class TGNNLayer(torch.nn.Module):
 
         return batch
 
-#@register_head('readout')
-#class Readout(torch.nn.Module):
+# divide and conquer with node types
+@register_head('readout')
+class Readout(nn.Module):
+    def __init__(self, dim_in: int, dim_out: int, num_groups: int = 5):
+        super().__init__()
+        self.dim_in = dim_in
+        self.num_groups = num_groups
+        self.out_dim = dim_out
+        self.proj = nn.Linear(dim_in * num_groups, dim_out)
+
+    # returns a 1d vector with i'th element corresponding to node i. the value being node type
+    def get_group_ids(self, batch) -> torch.Tensor:
+        node_type = getattr(batch, 'node_type', None)
+        if node_type is None:
+            raise AttributeError(
+                f"'node_type' is missing on batch. Available keys: {list(batch.keys())}"
+            )
+        return node_type.long().view(-1)
+
+    def forward(self, batch):
+        x = batch.x  # [total_nodes, dim_in]
+        graph_idx = batch.batch  # [total_nodes], graph IDs in 0 .. num_graphs - 1
+        num_graphs = int(graph_idx.max().item()) + 1 if graph_idx.numel() > 0 else 0
+        group_ids = self.get_group_ids(batch)  # [total_nodes]
+
+        group_means = []
+        for g in range(self.num_groups):
+            mask = group_ids == g
+            if not mask.any() or num_graphs == 0:
+                group_means.append(x.new_zeros((num_graphs, self.dim_in)))
+                continue
+
+            x_g = x[mask]
+            b_g = graph_idx[mask]
+            mean_g = global_mean_pool(x_g, b_g, size=num_graphs)  # [num_graphs, dim_in]
+
+            counts = torch.bincount(b_g, minlength=num_graphs).to(
+                device=x.device, dtype=x.dtype
+            )
+            has_nodes = (counts > 0).unsqueeze(-1)
+            mean_g = torch.where(
+                has_nodes, mean_g, x.new_zeros((num_graphs, self.dim_in))
+            )
+            group_means.append(mean_g)
+
+        # Concatenate across all groups -> [num_graphs, dim_in * num_groups], then project to dim_out
+        concat_groups = torch.cat(group_means, dim=-1)
+        batch.graph_pred = self.proj(concat_groups)
+        return batch
+    
 
 @register_stage('tgnn_stack')
 @register_stage('tgnn_skipsum')
@@ -87,7 +133,7 @@ class TGNN(torch.nn.Module):
         #Readout = register.head_dict[cfg.tgnn_config.head]
 
         self.mpnn = TMPNN(dim_in=cfg.tgnn_config.dim_in, dim_out=cfg.tgnn_config.dim_inner, num_layers=cfg.tgnn_config.num_layers)
-        #self.readout = Readout(dim_in=cfg.tgnn_config.dim_inner, dim_out=dim_out)
+        self.readout = Readout(dim_in=cfg.tgnn_config.dim_inner, dim_out=dim_out)
 
     def forward(self, batch):
         print(batch)
