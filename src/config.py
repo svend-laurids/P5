@@ -19,7 +19,7 @@ config: dict[str, Value] = {
     "has_batchnorm":                    True,
     "dim_in":                           11,
     "dim_inner":                        96,
-    "label_target":                     9,
+    "label_target":                     10,
     "num_runs":                         2,
     "seed_split":                       42,
     "seed_train":                       42,
