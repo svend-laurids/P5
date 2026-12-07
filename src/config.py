@@ -11,15 +11,16 @@ config: dict[str, Value] = {
     "learning_rate":                    0.001,
     "activation":                       "tanh",
     "max_epochs":                       2,
-    "patience":                         10,
+    "patience":                         25,
     "min_delta":                        0.0,
     "stage_type":                       "none",
     "has_dropout":                      True,
     "has_activation":                   True,
     "has_batchnorm":                    True,
     "dim_in":                           11,
-    "dim_inner":                        64,
+    "dim_inner":                        96,
     "label_target":                     0,
+    "num_runs":                         1,
     "seed_split":                       42,
     "seed_train":                       42,
     "train_ratio":                      0.8,
@@ -33,82 +34,39 @@ config: dict[str, Value] = {
     "dropout_rate":                     0.1,
     "batchnorm_epsilon":                1e-5,
     "batchnorm_momentum":               0.1,
-    "has_weights_bond":                 False,
-    "has_weights_atom":                 False,
-    "has_weights_atom_adj":             False,
-    "has_weights_degree_bucket":        False,
-    "has_weights_degree_bucket_adj":    False,
-    "has_weights_motif":                False,
-    "has_weights_motif_adj":            False,
-    "num_layers":                       4,
+    "num_layers":                       3,
     "graph_pooling":                    "mean",
-    "num_bases":                        4,
+    "num_bases":                        3,
+    "message_passing":                  "rgcn",
+    "relation_type":                    "degree",
 }
 
 grid: dict[str, list[Value]] = {
-    "basis_decomposition":          ["none", "shared", "seperate"],
-}
-
-required: set[str] = {
-    "learning_rate",
-    "activation",
-    "max_epochs",
-    "patience",
-    "min_delta",
-    "stage_type",
-    "has_dropout",
-    "has_activation",
-    "has_batchnorm",
-    "dim_in",
-    "dim_inner",
-    "label_target",
-    "seed_split",
-    "seed_train",
-    "train_ratio",
-    "val_ratio",
-    "standardize_labels",
-    "optimizer",
-    "weight_decay",
-    "aggregation",
-    "batch_size",
-    "num_workers",
-    "dropout_rate",
-    "batchnorm_epsilon",
-    "batchnorm_momentum",
-    "has_weights_bond",
-    "has_weights_atom",
-    "has_weights_atom_adj",
-    "has_weights_degree_bucket",
-    "has_weights_degree_bucket_adj",
-    "has_weights_motif",
-    "has_weights_motif_adj",
-    "num_layers",
-    "graph_pooling",
-    "basis_decomposition",
-    "num_bases",
+    "message_passing": ["rgcn", "rgat", "film"],
+    "relation_type": ["bond_degree"],
 }
 
 def validate(is_grid: bool):
-    config_keys = set(config)
-    grid_keys = set(grid) if is_grid else set()
-
-    duplicate = config_keys & grid_keys
-    missing = required - (config_keys | grid_keys)
-    unknown = (config_keys | grid_keys) - required
-
-    if duplicate:
-        raise ValueError(f"Duplicate parameters: {sorted(duplicate)}")
-
-    if missing:
-        raise ValueError(f"Missing parameters: {sorted(missing)}")
-
-    if unknown:
-        raise ValueError(f"Unknown parameters: {sorted(unknown)}")
-
     if is_grid:
+        unknown = set(grid) - set(config)
+
+        if unknown:
+            raise ValueError(f"Unknown grid parameters: {sorted(unknown)}")
+
         for key, values in grid.items():
             if not values:
                 raise ValueError(f"Empty grid parameter: {key}")
+
+def write_config(path: Path, params: dict):
+    if path.exists():
+        existing = json.loads(path.read_text())
+
+        if existing != params:
+            raise ValueError(f"Configuration mismatch: {path}")
+
+        return
+
+    path.write_text(json.dumps(params, indent=4))
 
 def configure(folder: Path, is_grid: bool = False):
     validate(is_grid)
@@ -116,18 +74,23 @@ def configure(folder: Path, is_grid: bool = False):
     folder.mkdir(parents=True, exist_ok=True)
 
     if is_grid:
-        (folder / "grid.json").write_text(json.dumps(config | grid, indent=4))
+        write_config(folder / "grid.json", config | grid)
 
         for values in product(*grid.values()):
             params = dict(zip(grid.keys(), values))
 
-            experiment = folder / "_".join(f"{k}={v}" for k, v in params.items())
+            experiment = folder / "_".join(
+                f"{k}={v}" for k, v in params.items()
+            )
 
             experiment.mkdir(parents=True, exist_ok=True)
 
-            (experiment / "config.json").write_text(json.dumps(config | params, indent=4))
+            write_config(
+                experiment / "config.json",
+                config | params,
+            )
     else:
-        (folder / "config.json").write_text(json.dumps(config, indent=4))
+        write_config(folder / "config.json", config)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

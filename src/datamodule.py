@@ -25,8 +25,18 @@ class DataModule(LightningDataModule):
 
         permutation = torch.randperm(len(self.dataset), generator=self.generator)
 
+        if not (
+            params["train_ratio"] > 0
+            and params["val_ratio"] > 0
+            and params["train_ratio"] + params["val_ratio"] < 1
+        ):
+            raise ValueError("Invalid dataset split ratios")
+
         train_end = int(len(self.dataset) * params["train_ratio"])
         val_end = int(len(self.dataset) * (params["train_ratio"] + params["val_ratio"]))
+
+        if not 0 < train_end < val_end < len(self.dataset):
+            raise ValueError("Dataset splits must be nonempty")
 
         self.train_indices = permutation[:train_end]
         self.val_indices = permutation[train_end:val_end]

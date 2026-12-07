@@ -45,6 +45,7 @@ def train(folder: Path):
             mode="min",
             patience=params["patience"],
             min_delta=params["min_delta"],
+            check_on_train_epoch_end=True,
         )
     )
 
@@ -60,6 +61,8 @@ def train(folder: Path):
         logger=False,
         enable_progress_bar=False,
         enable_model_summary=False,
+        check_val_every_n_epoch=1,
+        val_check_interval=1.0,
     )
 
     datamodule = DataModule(params, folder)

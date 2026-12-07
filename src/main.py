@@ -1,68 +1,132 @@
-from pathlib import Path
 import argparse
-import sys
-import time
-import subprocess
+import json
+from pathlib import Path
 
-from collections import deque
-from utility import dir_root
+from utility import dir_root, write_json
 from train import train
 
-def run(folder: Path, num_workers: int = 2):
-    if num_workers < 1:
-        raise ValueError("Number of workers must be positive")
 
-    pending = deque(
-        sorted(
-            path for path in folder.iterdir()
-            if path.is_dir()
-            and (path / "config.json").is_file()
-            and not (
-                (path / "fit_done").exists()
-                and (path / "test_done").exists()
-            )
-        )
+def run_complete(folder: Path) -> bool:
+
+    return (
+        (folder / "fit_done").exists()
+        and (folder / "test_done").exists()
     )
 
-    running = {}
 
-    while pending or running:
+def run_experiment(folder: Path):
 
-        while pending and len(running) < num_workers:
-            folder = pending.popleft()
+    config = json.loads(
+        (folder / "config.json").read_text()
+    )
 
-            command = [
-                sys.executable,
-                "-u",
-                str(dir_root() / "src" / "train.py"),
-                "--folder",
-                str(folder),
-            ]
-    
-            process = subprocess.Popen(command)
+    num_runs = config["num_runs"]
+    seed_train = config["seed_train"]
 
-            running[process] = folder
-            print(f"Started: {folder.name}")
+    if type(num_runs) is not int or num_runs < 1:
+        raise ValueError("num_runs must be a positive integer")
 
-        for process, folder in list(running.items()):
-            returncode = process.poll()
+    if type(seed_train) is not int or seed_train < 0:
+        raise ValueError("seed_train must be a non-negative integer")
 
-            if returncode is None:
-                continue
+    # Prepare all run configurations
+    runs = []
 
-            if returncode == 0:
-                print(f"Completed: {folder.name}")
-            else:
-                print(f"Failed: {folder.name}")
+    for i in range(num_runs):
 
-            del running[process]
+        run_folder = folder / f"run_{i}"
 
-        time.sleep(0.5)
+        run_config = config.copy()
+        run_config.pop("num_runs")
+        run_config["seed_train"] = seed_train + i
+
+        run_folder.mkdir(exist_ok=True)
+
+        config_path = run_folder / "config.json"
+
+        if config_path.is_file():
+
+            existing = json.loads(config_path.read_text())
+
+            if existing != run_config:
+                raise ValueError(
+                    f"Configuration mismatch: {run_folder}"
+                )
+
+        else:
+
+            if any(run_folder.iterdir()):
+                raise ValueError(
+                    f"Missing configuration: {run_folder}"
+                )
+
+            write_json(config_path, run_config)
+
+        runs.append(run_folder)
+
+    # Execute incomplete runs
+    remaining = [
+        run_folder
+        for run_folder in runs
+        if not run_complete(run_folder)
+    ]
+
+    print(f"\nExperiment: {folder.name}")
+    print(f"Completed runs: {num_runs - len(remaining)}/{num_runs}")
+
+    for run_folder in remaining:
+
+        i = runs.index(run_folder)
+        seed = seed_train + i
+
+        print(
+            f"\n[{i + 1}/{num_runs}] "
+            f"Started: {run_folder.name} "
+            f"(seed={seed})",
+            flush=True,
+        )
+
+        train(run_folder)
+
+        print(
+            f"[{i + 1}/{num_runs}] "
+            f"Completed: {run_folder.name}",
+            flush=True,
+        )
+
+    print(f"\nExperiment completed: {folder.name}")
+
+
+def run_grid(folder: Path):
+
+    experiments = sorted(
+        path
+        for path in folder.iterdir()
+        if path.is_dir()
+        and (path / "config.json").is_file()
+    )
+
+    total = len(experiments)
+
+    print(f"Grid: {folder.name}")
+    print(f"Configurations: {total}")
+
+    for i, experiment in enumerate(experiments, start=1):
+
+        print(
+            f"\n[{i}/{total}] Configuration: {experiment.name}",
+            flush=True,
+        )
+
+        run_experiment(experiment)
+
+    print(f"\nGrid completed: {folder.name}")
+
 
 if __name__ == "__main__":
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--folder", type=str, required=True)
-    parser.add_argument("--num_workers", type=int, default=None)
     args = parser.parse_args()
 
     folder = dir_root() / "experiments" / args.folder
@@ -74,12 +138,10 @@ if __name__ == "__main__":
         raise ValueError(f"Ambiguous experiment folder: {folder}")
 
     if is_grid:
-        num_workers = args.num_workers if args.num_workers is not None else 2
-        run(folder, num_workers)
-    elif is_single:
-        if args.num_workers is not None:
-            parser.error("--num_workers is only supported for grids")
+        run_grid(folder)
 
-        train(folder)
+    elif is_single:
+        run_experiment(folder)
+
     else:
         raise ValueError(f"Invalid experiment folder: {folder}")

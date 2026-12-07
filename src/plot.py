@@ -2,185 +2,435 @@ import argparse
 import json
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
+import matplotlib
+
+matplotlib.use("Agg")
+
+import matplotlib.pyplot as plt
+
+from utility import dir_root
 
 
-def plot_distribution(data: dict, epoch: int, statistic: str):
-    fig, ax = plt.subplots(figsize=(8, 5))
-
-    for layer, stats in data[str(epoch)].items():
-        edges = np.array(stats["histogram"]["edges"])
-        counts = np.array(stats["histogram"]["counts"])
-        widths = np.diff(edges)
-        if counts.size == 0 or counts.sum() <= 0 or np.any(widths <= 0):
-            raise ValueError(f"Invalid histogram for {layer} at epoch {epoch}")
-        density = counts / (counts.sum() * widths)
-
-        ax.stairs(density, edges, label=layer, linewidth=1.5)
-        ax.scatter((edges[:-1] + edges[1:]) / 2, density, s=5, color=ax.patches[-1].get_edgecolor())
-
-    ax.set_xlabel(statistic.replace("_", " ").capitalize())
-    ax.set_ylabel("Probability density")
-    ax.set_title(f"{statistic.replace(chr(95), chr(32)).capitalize()} distributions — Epoch {epoch}")
-    ax.legend()
-    fig.tight_layout()
-    return fig
+def read_json(path: Path):
+    return json.loads(path.read_text())
 
 
-def plot_evolution(data: dict, statistic: str, log: bool = False):
-    epochs = sorted(data, key=int)
-    layers = sorted({name for row in data.values() for name in row})
-    x = np.array([int(epoch) for epoch in epochs])
+def load_run(folder: Path) -> dict:
 
-    fig, ax = plt.subplots(figsize=(8, 5))
+    config = read_json(folder / "config.json")
+    train = read_json(folder / "train.json")
+    val = read_json(folder / "val.json")
 
-    for layer in layers:
-        mean = np.array([data[epoch].get(layer, {}).get("mean", np.nan) for epoch in epochs])
-        std = np.array([data[epoch].get(layer, {}).get("std", np.nan) for epoch in epochs])
+    epochs = sorted(
+        train.keys() & val.keys(),
+        key=int,
+    )
 
-        if log:
-            ax.plot(x, np.where(std > 0, std, np.nan), marker="o", label=layer)
+    if not epochs:
+        raise ValueError(f"No completed epochs: {folder}")
+
+    valid_epochs = [
+        epoch
+        for epoch in epochs
+        if np.isfinite(val[epoch]["val_loss"])
+    ]
+
+    if not valid_epochs:
+        raise ValueError(f"No valid epochs: {folder}")
+
+    best_epoch = min(
+        valid_epochs,
+        key=lambda epoch: val[epoch]["val_loss"],
+    )
+
+    return {
+        "folder": folder,
+        "seed_train": config["seed_train"],
+        "epochs": epochs,
+        "best_epoch": best_epoch,
+        "train": train,
+        "val": val,
+    }
+
+
+def load_runs(folder: Path) -> list[dict]:
+
+    config = read_json(folder / "config.json")
+
+    runs = []
+
+    for i in range(config["num_runs"]):
+
+        run_folder = folder / f"run_{i}"
+
+        if not (run_folder / "fit_done").exists():
             continue
 
-        line, = ax.plot(x, mean, marker="o", label=layer)
-        ax.fill_between(x, mean - std, mean + std,
-                        color=line.get_color(), alpha=0.15)
-        if len(x) == 1:
-            ax.errorbar(x, mean, yerr=std, fmt="none",
-                        color=line.get_color(), capsize=4)
+        runs.append(load_run(run_folder))
 
-    ax.set_xlabel("Epoch")
-    if log:
-        if not any(stats["std"] > 0 for row in data.values() for stats in row.values()):
-            raise ValueError("Logarithmic plot requires positive standard deviations")
-        ax.set_yscale("log")
-        ax.set_ylabel("Standard deviation")
-        ax.set_title(f"{statistic.replace('_', ' ').capitalize()} evolution (standard deviation)")
+    return runs
+
+def get_metrics(runs: list[dict]) -> list[str]:
+
+    metrics = []
+
+    for run in runs:
+
+        for epoch in run["epochs"]:
+
+            train_metrics = {
+                key.removeprefix("train_")
+                for key in run["train"][epoch]
+                if key.startswith("train_")
+            }
+
+            val_metrics = {
+                key.removeprefix("val_")
+                for key in run["val"][epoch]
+                if key.startswith("val_")
+            }
+
+            metrics.append(train_metrics & val_metrics)
+
+    return sorted(set.intersection(*metrics))
+
+
+def get_curve(
+    run: dict,
+    stage: str,
+    metric: str,
+    elapsed_time: bool = False,
+):
+
+    epochs = run["epochs"]
+
+    if elapsed_time:
+
+        x = np.array([
+            run["train"][epoch]["elapsed"] / 60
+            for epoch in epochs
+        ])
+
     else:
-        ax.set_ylabel(statistic.replace("_", " ").capitalize())
-        ax.set_title("Evolution (mean ± standard deviation)")
-    ax.legend()
-    fig.tight_layout()
-    return fig
 
+        x = np.array([
+            int(epoch) + 1
+            for epoch in epochs
+        ])
 
+    y = np.array([
+        run[stage][epoch][f"{stage}_{metric}"]
+        for epoch in epochs
+    ])
 
-def plot_curves(train: dict, val: dict, test: dict, metric: str):
+    return x, y
+
+def plot_run(
+    run: dict,
+    metric: str,
+    elapsed_time: bool = False,
+):
+
     fig, ax = plt.subplots(figsize=(8, 5))
 
-    for stage, data in [("train", train), ("val", val)]:
-        key = f"{stage}_{metric}"
-        epochs = sorted(data, key=int)
-        ax.plot([int(epoch) for epoch in epochs],
-                [data[epoch][key] for epoch in epochs],
-                marker="o", label="Training" if stage == "train" else "Validation")
+    for stage, label in [
+        ("train", "Training"),
+        ("val", "Validation"),
+    ]:
 
-    if f"test_{metric}" in test:
-        best_epoch = min(val, key=lambda epoch: val[epoch]["val_loss"])
-        ax.scatter(int(best_epoch), test[f"test_{metric}"],
-                   marker="x", s=80, label="Test (best checkpoint)")
+        x, y = get_curve(
+            run,
+            stage,
+            metric,
+            elapsed_time,
+        )
 
-    ax.set_xlabel("Epoch")
-    ax.set_ylabel("MSE loss" if metric == "loss" else metric.upper())
-    ax.set_title("Training and validation curves")
+        ax.plot(
+            x,
+            y,
+            label=label,
+            linewidth=1.5,
+        )
+
+    best_index = run["epochs"].index(
+        run["best_epoch"]
+    )
+
+    ax.axvline(
+        x[best_index],
+        color="gray",
+        linestyle="--",
+        linewidth=1,
+        label="Best checkpoint",
+    )
+
+    ax.set_xlabel(
+        "Elapsed time (minutes)"
+        if elapsed_time
+        else "Epoch"
+    )
+
+    ax.set_ylabel(
+        "MSE loss"
+        if metric == "loss"
+        else metric.upper()
+    )
+
+    ax.set_title(
+        f"Training and validation "
+        f"(seed={run['seed_train']})"
+    )
+
+    ax.grid(alpha=0.2)
     ax.legend()
+
     fig.tight_layout()
+
     return fig
 
+def aggregate_curves(
+    runs: list[dict],
+    stage: str,
+    metric: str,
+    elapsed_time: bool = False,
+):
 
-def generate_plots(folder: Path):
+    curves = [
+        get_curve(run, stage, metric, elapsed_time)
+        for run in runs
+    ]
+
+    if elapsed_time:
+
+        start = max(x[0] for x, _ in curves)
+        end = min(x[-1] for x, _ in curves)
+
+        if start > end:
+            raise ValueError("No common time range")
+
+        x_common = np.linspace(start, end, 200)
+
+        values = np.stack([
+            np.interp(x_common, x, y)
+            for x, y in curves
+        ])
+
+    else:
+
+        x_common = curves[0][0]
+
+        for x, _ in curves[1:]:
+
+            x_common = np.intersect1d(
+                x_common,
+                x,
+            )
+
+        if len(x_common) == 0:
+            raise ValueError("No common epochs")
+
+        values = np.stack([
+            y[np.searchsorted(x, x_common)]
+            for x, y in curves
+        ])
+
+    mean = np.mean(values, axis=0)
+
+    std = (
+        np.std(values, axis=0, ddof=1)
+        if len(runs) > 1
+        else None
+    )
+
+    return x_common, mean, std
+
+def plot_aggregate(
+    runs: list[dict],
+    metric: str,
+    elapsed_time: bool = False,
+):
+
+    x, mean, std = aggregate_curves(
+        runs,
+        "val",
+        metric,
+        elapsed_time,
+    )
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+
+    line, = ax.plot(
+        x,
+        mean,
+        label="Mean validation",
+        linewidth=1.5,
+    )
+
+    if std is not None:
+
+        ax.fill_between(
+            x,
+            mean - std,
+            mean + std,
+            color=line.get_color(),
+            alpha=0.15,
+            label="±1 SD",
+        )
+
+    ax.set_xlabel(
+        "Elapsed time (minutes)"
+        if elapsed_time
+        else "Epoch"
+    )
+
+    ax.set_ylabel(
+        "Validation MSE loss"
+        if metric == "loss"
+        else f"Validation {metric.upper()}"
+    )
+
+    ax.set_title(
+        f"Validation performance ({len(runs)} runs)"
+    )
+
+    ax.grid(alpha=0.2)
+    ax.legend()
+
+    fig.tight_layout()
+
+    return fig
+
+def save_plot(fig, path: Path):
+
+    path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    try:
+
+        fig.savefig(
+            path,
+            dpi=150,
+            bbox_inches="tight",
+        )
+
+        print(f"Saved: {path}")
+
+    finally:
+
+        plt.close(fig)
+
+
+def generate_run_plots(run: dict):
+
+    output = run["folder"] / "plots"
+
+    for metric in get_metrics([run]):
+
+        save_plot(
+            plot_run(run, metric),
+            output / f"{metric}.png",
+        )
+
+        save_plot(
+            plot_run(run, metric, elapsed_time=True),
+            output / f"{metric}_time.png",
+        )
+
+
+def generate_aggregate_plots(
+    folder: Path,
+    runs: list[dict],
+):
+
     output = folder / "plots"
-    output.mkdir(exist_ok=True)
 
-    def save(fig, name):
-        path = output / f"{name}.png"
+    for metric in get_metrics(runs):
+
+        save_plot(
+            plot_aggregate(runs, metric),
+            output / f"val_{metric}.png",
+        )
+
         try:
-            fig.savefig(path, dpi=150, bbox_inches="tight")
-            print(f"Saved plot: {path}")
-        finally:
-            plt.close(fig)
 
-    for statistic in ("activations", "weight_gradients", "backprop_gradients"):
-        path = folder / f"{statistic}.json"
-        if not path.is_file():
-            print(f"Skipping missing file: {path.name}")
-            continue
-        data = {epoch: row for epoch, row in json.loads(path.read_text()).items() if row}
-        if not data:
-            print(f"Skipping empty file: {path.name}")
+            fig = plot_aggregate(
+                runs,
+                metric,
+                elapsed_time=True,
+            )
+
+        except ValueError as error:
+
+            print(f"Skipping time plot: {error}")
             continue
 
-        groups = {statistic: data}
-        if statistic == "weight_gradients":
-            names = sorted({name for row in data.values() for name in row})
-            for name in names:
-                group = name.split(".messagepassing.")[-1] if ".messagepassing." in name else name
-                key = f"weight_gradients_{group}"
-                groups.setdefault(key, {})
-                for epoch, row in data.items():
-                    if name in row:
-                        groups[key].setdefault(epoch, {})[name] = row[name]
+        save_plot(
+            fig,
+            output / f"val_{metric}_time.png",
+        )
 
-        for name, measurements in groups.items():
-            epochs = sorted(measurements, key=int)
-            for epoch in dict.fromkeys((epochs[0], epochs[-1])):
-                save(plot_distribution(measurements, int(epoch), statistic),
-                     f"{name}_distribution_{epoch}")
-            save(plot_evolution(measurements, statistic), f"{name}_evolution")
-            if statistic != "activations":
-                if any(stats["std"] > 0 for row in measurements.values() for stats in row.values()):
-                    save(plot_evolution(measurements, statistic, log=True), f"{name}_evolution_log")
-                else:
-                    print(f"Skipping logarithmic plot for {name}: all standard deviations are zero")
 
-    train_path = folder / "train.json"
-    val_path = folder / "val.json"
-    test_path = folder / "test.json"
-    if not train_path.is_file() or not val_path.is_file():
-        print("Skipping learning curves: missing train.json or val.json")
+def plot_experiment(folder: Path):
+
+    runs = load_runs(folder)
+
+    if not runs:
+        print(f"No completed training runs: {folder}")
         return
-    train = json.loads(train_path.read_text())
-    val = json.loads(val_path.read_text())
-    test = json.loads(test_path.read_text()) if test_path.is_file() else {}
-    if not train or not val:
-        print("Skipping learning curves: empty training or validation log")
-        return
-    metrics = set.intersection(*[{key.removeprefix("train_") for key in row if key.startswith("train_")} for row in train.values()])
-    metrics &= set.intersection(*[{key.removeprefix("val_") for key in row if key.startswith("val_")} for row in val.values()])
-    for metric in sorted(metrics):
-        save(plot_curves(train, val, test, metric), f"curves_{metric}")
 
+    for run in runs:
+
+        generate_run_plots(run)
+
+    generate_aggregate_plots(folder, runs)
+
+
+def plot_grid(folder: Path):
+
+    experiments = sorted(
+        path
+        for path in folder.iterdir()
+        if path.is_dir()
+        and (path / "config.json").is_file()
+    )
+
+    for experiment in experiments:
+
+        plot_experiment(experiment)
 
 if __name__ == "__main__":
+
     parser = argparse.ArgumentParser()
-    parser.add_argument("--folder", type=str, required=True)
-    parser.add_argument("--grid", type=str, default=None)
+
+    parser.add_argument(
+        "--folder",
+        type=str,
+        required=True,
+    )
+
     args = parser.parse_args()
 
-    root = Path(__file__).resolve().parent.parent
-    experiments = root / "experiments"
-
-    if args.grid is not None:
-        grid = experiments / args.grid
-
-        if not (grid / "grid.json").is_file():
-            parser.error(f"Invalid grid folder: {grid}")
-
-        folder = grid / args.folder
-    else:
-        folder = experiments / args.folder
+    folder = dir_root() / "experiments" / args.folder
 
     if (folder / "grid.json").is_file():
-        parser.error("Select an individual experiment using --grid GRID --folder EXPERIMENT")
 
-    if not (folder / "config.json").is_file():
-        parser.error(f"Invalid experiment folder: {folder}")
+        plot_grid(folder)
 
-    if args.grid is None and (folder.parent / "grid.json").is_file():
-        parser.error("Grid experiments require --grid GRID --folder EXPERIMENT")
+    elif (folder / "config.json").is_file():
 
-    generate_plots(folder)
+        config = read_json(folder / "config.json")
 
+        if "num_runs" in config:
+
+            plot_experiment(folder)
+
+        else:
+
+            generate_run_plots(load_run(folder))
+
+    else:
+
+        raise ValueError(f"Invalid folder: {folder}")
