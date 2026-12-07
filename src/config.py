@@ -36,8 +36,8 @@ config: dict[str, Value] = {
     "batchnorm_momentum":               0.1,
     "num_layers":                       3,
     "graph_pooling":                    "mean",
-    "num_bases":                        "3",
-    "message_passing":                  "rgat",
+    "num_bases":                        3,
+    "message_passing":                  "film",
     "relation_type":                    "bond_degree",
 }
 
