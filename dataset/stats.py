@@ -86,3 +86,5 @@ if __name__ == "__main__":
 
     print(dataset.train_label_mean)
     print(dataset.train_label_std)
+
+    print(dataset.y)

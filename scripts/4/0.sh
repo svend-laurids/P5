@@ -1,0 +1,24 @@
+#!/bin/bash
+
+#SBATCH --job-name=my_jobs
+#SBATCH --output=job_%A_%a.out
+#SBATCH --error=job_%A_%a.err
+#SBATCH --array=0-7
+#SBATCH --time=12:00:00
+
+folders=(
+    "4_film_bond"
+    "4_film_degree"
+    "4_film_random"
+    "4_film_bond_degree_basis"
+    "4_film_bond_degree_no_basis"
+    "4_rgat_bond"
+    "4_rgat_degree"
+    "4_rgat_random"
+)
+
+folder="${folders[$SLURM_ARRAY_TASK_ID]}"
+
+echo "Running folder: $folder"
+
+srun "$HOME/miniconda3/envs/proj/bin/python" $HOME/P5/src/main.py --folder "$folder"
