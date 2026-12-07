@@ -10,7 +10,7 @@ type Value = int | float | str | bool | None
 config: dict[str, Value] = {
     "learning_rate":                    0.001,
     "activation":                       "tanh",
-    "max_epochs":                       2,
+    "max_epochs":                       200,
     "patience":                         25,
     "min_delta":                        0.0,
     "stage_type":                       "none",
@@ -20,7 +20,7 @@ config: dict[str, Value] = {
     "dim_in":                           11,
     "dim_inner":                        96,
     "label_target":                     0,
-    "num_runs":                         1,
+    "num_runs":                         2,
     "seed_split":                       42,
     "seed_train":                       42,
     "train_ratio":                      0.8,
@@ -37,13 +37,14 @@ config: dict[str, Value] = {
     "num_layers":                       3,
     "graph_pooling":                    "mean",
     "num_bases":                        3,
-    "message_passing":                  "rgcn",
-    "relation_type":                    "degree",
+    "message_passing":                  "film",
+    "relation_type":                    "bond_degree",
 }
 
 grid: dict[str, list[Value]] = {
-    "message_passing": ["rgcn", "rgat", "film"],
-    "relation_type": ["bond_degree"],
+    "learning_rate": [0.001, 0.0005],
+    "dim_inner": [64, 128],
+    "num_layers": [3,5,7]
 }
 
 def validate(is_grid: bool):
