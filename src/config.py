@@ -19,7 +19,7 @@ config: dict[str, Value] = {
     "has_batchnorm":                    True,
     "dim_in":                           11,
     "dim_inner":                        96,
-    "label_target":                     0,
+    "label_target":                     6,
     "num_runs":                         2,
     "seed_split":                       42,
     "seed_train":                       42,
@@ -36,9 +36,9 @@ config: dict[str, Value] = {
     "batchnorm_momentum":               0.1,
     "num_layers":                       3,
     "graph_pooling":                    "mean",
-    "num_bases":                        3,
+    "num_bases":                        None,
     "message_passing":                  "film",
-    "relation_type":                    "bond_degree",
+    "relation_type":                    "random",
 }
 
 grid: dict[str, list[Value]] = {
