@@ -5,6 +5,7 @@
 #SBATCH --error=job_%A_%a.err
 #SBATCH --array=0-7
 #SBATCH --time=12:00:00
+#SBATCH --gres=gpu:1
 
 folders=(
     "11_film_bond"
