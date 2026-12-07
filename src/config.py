@@ -36,9 +36,9 @@ config: dict[str, Value] = {
     "batchnorm_momentum":               0.1,
     "num_layers":                       3,
     "graph_pooling":                    "mean",
-    "num_bases":                        None,
-    "message_passing":                  "rgcn",
-    "relation_type":                    "bond",
+    "num_bases":                        3,
+    "message_passing":                  "film",
+    "relation_type":                    "bond_degree",
 }
 
 grid: dict[str, list[Value]] = {
