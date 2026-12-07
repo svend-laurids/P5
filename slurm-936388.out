@@ -1,0 +1,47 @@
+/ceph/home/student.aau.dk/aw58ez/miniconda3/envs/proj/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+
+Experiment: exp_1
+Completed runs: 0/1
+
+[1/1] Started: run_0 (seed=42)
+[rank: 0] Seed set to 42
+/ceph/home/student.aau.dk/aw58ez/miniconda3/envs/proj/lib/python3.12/site-packages/lightning/fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python src/main.py --folder exp_1 ...
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+`Trainer(val_check_interval=1.0)` was configured so validation will run at the end of the training epoch..
+Traceback (most recent call last):
+  File "/ceph/home/student.aau.dk/aw58ez/p5/P5/src/main.py", line 144, in <module>
+    run_experiment(folder)
+  File "/ceph/home/student.aau.dk/aw58ez/p5/P5/src/main.py", line 89, in run_experiment
+    train(run_folder)
+  File "/ceph/home/student.aau.dk/aw58ez/p5/P5/src/train.py", line 68, in train
+    datamodule = DataModule(params, folder)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ceph/home/student.aau.dk/aw58ez/p5/P5/src/datamodule.py", line 16, in __init__
+    self.dataset = dataset_load()
+                   ^^^^^^^^^^^^^^
+  File "/ceph/home/student.aau.dk/aw58ez/p5/P5/src/utility.py", line 15, in dataset_load
+    dataset.load(str(dir_root() / "dataset" / "data" / "qm9.pt"))
+  File "/ceph/home/student.aau.dk/aw58ez/miniconda3/envs/proj/lib/python3.12/site-packages/torch_geometric/data/in_memory_dataset.py", line 131, in load
+    out = fs.torch_load(path)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/ceph/home/student.aau.dk/aw58ez/miniconda3/envs/proj/lib/python3.12/site-packages/torch_geometric/io/fs.py", line 220, in torch_load
+    with fsspec.open(path, 'rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ceph/home/student.aau.dk/aw58ez/miniconda3/envs/proj/lib/python3.12/site-packages/fsspec/core.py", line 105, in __enter__
+    f = self.fs.open(self.path, mode=mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ceph/home/student.aau.dk/aw58ez/miniconda3/envs/proj/lib/python3.12/site-packages/fsspec/spec.py", line 1417, in open
+    f = self._open(
+        ^^^^^^^^^^^
+  File "/ceph/home/student.aau.dk/aw58ez/miniconda3/envs/proj/lib/python3.12/site-packages/fsspec/implementations/local.py", line 216, in _open
+    return LocalFileOpener(path, mode, fs=self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ceph/home/student.aau.dk/aw58ez/miniconda3/envs/proj/lib/python3.12/site-packages/fsspec/implementations/local.py", line 393, in __init__
+    self._open()
+  File "/ceph/home/student.aau.dk/aw58ez/miniconda3/envs/proj/lib/python3.12/site-packages/fsspec/implementations/local.py", line 398, in _open
+    self.f = open(self.path, mode=self.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/ceph/home/student.aau.dk/aw58ez/p5/P5/dataset/data/qm9.pt'
