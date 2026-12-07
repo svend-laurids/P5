@@ -37,8 +37,8 @@ config: dict[str, Value] = {
     "num_layers":                       3,
     "graph_pooling":                    "mean",
     "num_bases":                        None,
-    "message_passing":                  "film",
-    "relation_type":                    "bond_degree",
+    "message_passing":                  "rgcn",
+    "relation_type":                    "bond",
 }
 
 grid: dict[str, list[Value]] = {
