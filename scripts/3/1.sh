@@ -21,4 +21,4 @@ folder="${folders[$SLURM_ARRAY_TASK_ID]}"
 
 echo "Running folder: $folder"
 
-srun "$HOME/miniconda3/envs/proj/bin/python" $HOME/P5/src/main.py --folder "$folder"
+srun "$HOME/miniconda3/envs/proj/bin/python" $HOME/P5_1300/src/main.py --folder "$folder"
