@@ -32,9 +32,9 @@ class DataModule(LightningDataModule):
         ):
             raise ValueError("Invalid dataset split ratios")
 
-        train_size = 130
-        val_size = 13
-        test_size = 13 
+        train_size = 1300
+        val_size = 130
+        test_size = 130 
 
         train_end = train_size
         val_end = train_end + val_size
