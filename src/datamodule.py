@@ -32,15 +32,30 @@ class DataModule(LightningDataModule):
         ):
             raise ValueError("Invalid dataset split ratios")
 
-        train_end = int(len(self.dataset) * params["train_ratio"])
-        val_end = int(len(self.dataset) * (params["train_ratio"] + params["val_ratio"]))
+        train_size = 130
+        val_size = 13
+        test_size = 13 
 
-        if not 0 < train_end < val_end < len(self.dataset):
-            raise ValueError("Dataset splits must be nonempty")
+        train_end = train_size
+        val_end = train_end + val_size
+        test_end = val_end + test_size
+
+        if not 0 < train_end < val_end < test_end <= len(self.dataset):
+            raise ValueError("Invalid dataset split sizes")
 
         self.train_indices = permutation[:train_end]
         self.val_indices = permutation[train_end:val_end]
-        self.test_indices = permutation[val_end:]
+        self.test_indices = permutation[val_end:test_end]
+
+#        train_end = int(len(self.dataset) * params["train_ratio"])
+#        val_end = int(len(self.dataset) * (params["train_ratio"] + params["val_ratio"]))
+#
+#        if not 0 < train_end < val_end < len(self.dataset):
+#            raise ValueError("Dataset splits must be nonempty")
+#
+#        self.train_indices = permutation[:train_end]
+#        self.val_indices = permutation[train_end:val_end]
+#        self.test_indices = permutation[val_end:]
 
         if params["standardize_labels"]:
             y = self.dataset._data.y
