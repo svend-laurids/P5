@@ -13,8 +13,8 @@ folders=(
     "11_rgcn_random"
     "11_rgcn_bond_degree_basis"
     "11_rgcn_bond_degree_no_basis"
-    "11_rgat_degree_basis"
-    "11_rgat_degree_no_basis"
+    "11_rgat_bond_degree_basis"
+    "11_rgat_bond_degree_no_basis"
 )
 
 folder="${folders[$SLURM_ARRAY_TASK_ID]}"
