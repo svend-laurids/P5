@@ -1,0 +1,102 @@
+{
+    "experiment": "learning_rate=0.001_dim_inner=64_num_layers=3",
+    "config": {
+        "learning_rate": 0.001,
+        "activation": "tanh",
+        "max_epochs": 200,
+        "patience": 25,
+        "min_delta": 0.0,
+        "stage_type": "none",
+        "has_dropout": true,
+        "has_activation": true,
+        "has_batchnorm": true,
+        "dim_in": 11,
+        "dim_inner": 64,
+        "label_target": 2,
+        "num_runs": 2,
+        "seed_split": 42,
+        "seed_train": 42,
+        "train_ratio": 0.8,
+        "val_ratio": 0.1,
+        "standardize_labels": true,
+        "optimizer": "adam",
+        "weight_decay": 0.0,
+        "aggregation": "add",
+        "batch_size": 128,
+        "num_workers": 0,
+        "dropout_rate": 0.1,
+        "batchnorm_epsilon": 1e-05,
+        "batchnorm_momentum": 0.1,
+        "num_layers": 3,
+        "graph_pooling": "mean",
+        "num_bases": null,
+        "message_passing": "rgat",
+        "relation_type": "bond_degree"
+    },
+    "num_runs": 2,
+    "completed_runs": 2,
+    "complete": true,
+    "statistics": {
+        "num_parameters": 76353,
+        "num_epochs": {
+            "mean": 102.5,
+            "std": 6.363961030678928
+        },
+        "best_epoch": {
+            "mean": 77.5,
+            "std": 6.363961030678928
+        },
+        "total_duration": {
+            "mean": 45.93612923333421,
+            "std": 0.5731552349147546
+        },
+        "mean_epoch_duration": {
+            "mean": 0.44884889162950536,
+            "std": 0.022276113366622892
+        },
+        "val_loss": {
+            "mean": 0.2649344801902771,
+            "std": 0.013094520070152644
+        },
+        "val_mae_2": {
+            "mean": 0.24940168857574463,
+            "std": 0.004548740772386749
+        },
+        "test_loss": {
+            "mean": 0.17000717669725418,
+            "std": 0.006638139177177938
+        },
+        "test_mae_2": {
+            "mean": 0.20235475152730942,
+            "std": 0.006746393357578169
+        }
+    },
+    "runs": [
+        {
+            "run": "run_0",
+            "seed_train": 42,
+            "num_parameters": 76353,
+            "num_epochs": 98,
+            "best_epoch": 73,
+            "total_duration": 45.53084728005342,
+            "mean_epoch_duration": 0.46460048244952473,
+            "val_loss": 0.2556752562522888,
+            "val_mae_2": 0.24618524312973022,
+            "test_loss": 0.16531330347061157,
+            "test_mae_2": 0.197584331035614
+        },
+        {
+            "run": "run_1",
+            "seed_train": 43,
+            "num_parameters": 76353,
+            "num_epochs": 107,
+            "best_epoch": 82,
+            "total_duration": 46.341411186615005,
+            "mean_epoch_duration": 0.43309730080948605,
+            "val_loss": 0.2741937041282654,
+            "val_mae_2": 0.25261813402175903,
+            "test_loss": 0.1747010499238968,
+            "test_mae_2": 0.20712517201900482
+        }
+    ]
+}
