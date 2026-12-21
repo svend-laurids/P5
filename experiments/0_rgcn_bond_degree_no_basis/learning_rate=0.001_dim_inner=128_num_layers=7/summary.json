@@ -34,8 +34,69 @@
         "relation_type": "bond_degree"
     },
     "num_runs": 2,
-    "completed_runs": 0,
-    "complete": false,
-    "statistics": {},
-    "runs": []
+    "completed_runs": 2,
+    "complete": true,
+    "statistics": {
+        "num_parameters": 800513,
+        "num_epochs": {
+            "mean": 52.5,
+            "std": 2.1213203435596424
+        },
+        "best_epoch": {
+            "mean": 27.5,
+            "std": 2.1213203435596424
+        },
+        "total_duration": {
+            "mean": 164.37692933699873,
+            "std": 32.04182056772131
+        },
+        "mean_epoch_duration": {
+            "mean": 3.1212067201470353,
+            "std": 0.48420459534892096
+        },
+        "val_loss": {
+            "mean": 0.47546085715293884,
+            "std": 0.05263724125210407
+        },
+        "val_mae_0": {
+            "mean": 0.7778432369232178,
+            "std": 0.03638242404005906
+        },
+        "test_loss": {
+            "mean": 0.4335630089044571,
+            "std": 0.04264306443183704
+        },
+        "test_mae_0": {
+            "mean": 0.7510701715946198,
+            "std": 0.04725087401241181
+        }
+    },
+    "runs": [
+        {
+            "run": "run_0",
+            "seed_train": 42,
+            "num_parameters": 800513,
+            "num_epochs": 51,
+            "best_epoch": 26,
+            "total_duration": 141.7199407320004,
+            "mean_epoch_duration": 2.7788223672941252,
+            "val_loss": 0.4382407069206238,
+            "val_mae_0": 0.7521169781684875,
+            "test_loss": 0.46371620893478394,
+            "test_mae_0": 0.7844815850257874
+        },
+        {
+            "run": "run_1",
+            "seed_train": 43,
+            "num_parameters": 800513,
+            "num_epochs": 54,
+            "best_epoch": 29,
+            "total_duration": 187.03391794199706,
+            "mean_epoch_duration": 3.4635910729999457,
+            "val_loss": 0.5126810073852539,
+            "val_mae_0": 0.803569495677948,
+            "test_loss": 0.40340980887413025,
+            "test_mae_0": 0.7176587581634521
+        }
+    ]
 }
