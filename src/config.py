@@ -19,7 +19,7 @@ config: dict[str, Value] = {
     "has_batchnorm":                    True,
     "dim_in":                           11,
     "dim_inner":                        96,
-    "label_target":                     1,
+    "label_target":                     3,
     "num_runs":                         2,
     "seed_split":                       42,
     "seed_train":                       42,
@@ -37,7 +37,7 @@ config: dict[str, Value] = {
     "num_layers":                       3,
     "graph_pooling":                    "mean",
     "num_bases":                        3,
-    "message_passing":                  "film",
+    "message_passing":                  "rgat",
     "relation_type":                    "bond_degree",
 }
 

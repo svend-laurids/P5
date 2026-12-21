@@ -3,7 +3,7 @@
 #SBATCH --job-name=my_jobs
 #SBATCH --output=job_%A_%a.out
 #SBATCH --error=job_%A_%a.err
-#SBATCH --array=0-9
+#SBATCH --array=0-7
 #SBATCH --time=12:00:00
 #SBATCH --gres=gpu:1
 
