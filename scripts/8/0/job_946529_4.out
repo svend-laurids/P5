@@ -1,0 +1,700 @@
+Running folder: 8_film_bond_degree_no_basis
+Grid: 8_film_bond_degree_no_basis
+Configurations: 12
+
+[1/12] Configuration: learning_rate=0.0005_dim_inner=128_num_layers=3
+
+Experiment: learning_rate=0.0005_dim_inner=128_num_layers=3
+Completed runs: 0/2
+
+[1/2] Started: run_0 (seed=42)
+
+Training: film | bond_degree | target=8 | seed=42
+Parameters: 826,497 | Max epochs: 200 | Patience: 25
+[run_0] | Epoch 1/200 | val_loss=0.726911 | val_mae_8=806.506 | BEST | epoch=0:00:02 | elapsed=0:00:02 | ETA max=0:05:34 | patience=0/25 | ETA no improvement=0:00:42
+[run_0] | Epoch 2/200 | val_loss=0.691635 | val_mae_8=806.385 | BEST | epoch=0:00:01 | elapsed=0:00:02 | ETA max=0:04:03 | patience=0/25 | ETA no improvement=0:00:31
+[run_0] | Epoch 3/200 | val_loss=0.456368 | val_mae_8=655.511 | BEST | epoch=0:00:01 | elapsed=0:00:03 | ETA max=0:03:35 | patience=0/25 | ETA no improvement=0:00:27
+[run_0] | Epoch 4/200 | val_loss=0.39061 | val_mae_8=587.935 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:03:14 | patience=0/25 | ETA no improvement=0:00:25
+[run_0] | Epoch 5/200 | val_loss=0.404766 | val_mae_8=586.674 | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:03:01 | patience=0/25 | ETA no improvement=0:00:23
+[run_0] | Epoch 6/200 | val_loss=0.322458 | val_mae_8=458.95 | BEST | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:02:21 | patience=1/25 | ETA no improvement=0:00:17
+[run_0] | Epoch 10/200 | val_loss=0.344614 | val_mae_8=440.243 | epoch=0:00:01 | elapsed=0:00:08 | ETA max=0:02:08 | patience=3/25 | ETA no improvement=0:00:15
+[run_0] | Epoch 12/200 | val_loss=0.322078 | val_mae_8=444.497 | BEST | epoch=0:00:01 | elapsed=0:00:09 | ETA max=0:02:07 | patience=5/25 | ETA no improvement=0:00:13
+[run_0] | Epoch 15/200 | val_loss=0.340365 | val_mae_8=461.005 | epoch=0:00:01 | elapsed=0:00:12 | ETA max=0:02:16 | patience=2/25 | ETA no improvement=0:00:17
+[run_0] | Epoch 20/200 | val_loss=0.350436 | val_mae_8=464.389 | epoch=0:00:01 | elapsed=0:00:16 | ETA max=0:02:29 | patience=7/25 | ETA no improvement=0:00:15
+[run_0] | Epoch 25/200 | val_loss=0.3965 | val_mae_8=588.48 | epoch=0:00:01 | elapsed=0:00:20 | ETA max=0:02:22 | patience=12/25 | ETA no improvement=0:00:11
+[run_0] | Epoch 30/200 | val_loss=0.346819 | val_mae_8=496.777 | epoch=0:00:01 | elapsed=0:00:24 | ETA max=0:02:18 | patience=17/25 | ETA no improvement=0:00:06
+[run_0] | Epoch 35/200 | val_loss=0.345617 | val_mae_8=497.327 | epoch=0:00:01 | elapsed=0:00:28 | ETA max=0:02:12 | patience=22/25 | ETA no improvement=0:00:02
+
+Training finished
+Epochs: 37/200 | Duration: 0:00:29
+Best epoch: 12 | val_loss=0.322078 | val_mae_8=444.497
+
+Testing best checkpoint...
+Test results | test_loss=0.493228 | test_mae_8=490.141
+[1/2] Completed: run_0
+
+[2/2] Started: run_1 (seed=43)
+
+Training: film | bond_degree | target=8 | seed=43
+Parameters: 826,497 | Max epochs: 200 | Patience: 25
+[run_1] | Epoch 1/200 | val_loss=0.554515 | val_mae_8=595.625 | BEST | epoch=0:00:01 | elapsed=0:00:01 | ETA max=0:03:44 | patience=0/25 | ETA no improvement=0:00:28
+[run_1] | Epoch 2/200 | val_loss=0.389506 | val_mae_8=484.744 | BEST | epoch=0:00:01 | elapsed=0:00:02 | ETA max=0:03:15 | patience=0/25 | ETA no improvement=0:00:25
+[run_1] | Epoch 3/200 | val_loss=0.369466 | val_mae_8=555.176 | BEST | epoch=0:00:01 | elapsed=0:00:03 | ETA max=0:03:02 | patience=0/25 | ETA no improvement=0:00:23
+[run_1] | Epoch 4/200 | val_loss=0.336252 | val_mae_8=496.343 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:02:55 | patience=0/25 | ETA no improvement=0:00:22
+[run_1] | Epoch 5/200 | val_loss=0.417174 | val_mae_8=625.979 | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:02:51 | patience=0/25 | ETA no improvement=0:00:22
+[run_1] | Epoch 10/200 | val_loss=0.355443 | val_mae_8=467.106 | epoch=0:00:01 | elapsed=0:00:09 | ETA max=0:02:41 | patience=5/25 | ETA no improvement=0:00:17
+[run_1] | Epoch 15/200 | val_loss=0.37102 | val_mae_8=518.451 | epoch=0:00:01 | elapsed=0:00:13 | ETA max=0:02:27 | patience=10/25 | ETA no improvement=0:00:12
+[run_1] | Epoch 20/200 | val_loss=0.342132 | val_mae_8=474.146 | epoch=0:00:01 | elapsed=0:00:17 | ETA max=0:02:24 | patience=15/25 | ETA no improvement=0:00:08
+[run_1] | Epoch 25/200 | val_loss=0.336533 | val_mae_8=428.29 | epoch=0:00:01 | elapsed=0:00:21 | ETA max=0:02:20 | patience=20/25 | ETA no improvement=0:00:04
+
+Training finished
+Epochs: 29/200 | Duration: 0:00:24
+Best epoch: 4 | val_loss=0.336252 | val_mae_8=496.343
+
+Testing best checkpoint...
+Test results | test_loss=0.525861 | test_mae_8=533.774
+[2/2] Completed: run_1
+
+Experiment completed: learning_rate=0.0005_dim_inner=128_num_layers=3
+
+[2/12] Configuration: learning_rate=0.0005_dim_inner=128_num_layers=5
+
+Experiment: learning_rate=0.0005_dim_inner=128_num_layers=5
+Completed runs: 0/2
+
+[1/2] Started: run_0 (seed=42)
+
+Training: film | bond_degree | target=8 | seed=42
+Parameters: 1,617,025 | Max epochs: 200 | Patience: 25
+[run_0] | Epoch 1/200 | val_loss=0.57565 | val_mae_8=607.289 | BEST | epoch=0:00:01 | elapsed=0:00:01 | ETA max=0:04:17 | patience=0/25 | ETA no improvement=0:00:32
+[run_0] | Epoch 2/200 | val_loss=0.413934 | val_mae_8=611.125 | BEST | epoch=0:00:01 | elapsed=0:00:03 | ETA max=0:04:09 | patience=0/25 | ETA no improvement=0:00:31
+[run_0] | Epoch 3/200 | val_loss=0.411259 | val_mae_8=605.854 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:04:05 | patience=0/25 | ETA no improvement=0:00:31
+[run_0] | Epoch 4/200 | val_loss=0.367459 | val_mae_8=516.563 | BEST | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:04:03 | patience=0/25 | ETA no improvement=0:00:31
+[run_0] | Epoch 5/200 | val_loss=0.334515 | val_mae_8=521.427 | BEST | epoch=0:00:01 | elapsed=0:00:06 | ETA max=0:04:01 | patience=0/25 | ETA no improvement=0:00:31
+[run_0] | Epoch 8/200 | val_loss=0.333431 | val_mae_8=493.343 | BEST | epoch=0:00:02 | elapsed=0:00:10 | ETA max=0:04:10 | patience=2/25 | ETA no improvement=0:00:30
+[run_0] | Epoch 10/200 | val_loss=0.383885 | val_mae_8=518.435 | epoch=0:00:01 | elapsed=0:00:13 | ETA max=0:04:07 | patience=1/25 | ETA no improvement=0:00:31
+[run_0] | Epoch 15/200 | val_loss=0.377636 | val_mae_8=514.484 | epoch=0:00:01 | elapsed=0:00:19 | ETA max=0:03:46 | patience=6/25 | ETA no improvement=0:00:23
+[run_0] | Epoch 20/200 | val_loss=0.333701 | val_mae_8=426.447 | epoch=0:00:01 | elapsed=0:00:25 | ETA max=0:03:40 | patience=11/25 | ETA no improvement=0:00:17
+[run_0] | Epoch 25/200 | val_loss=0.363476 | val_mae_8=501.68 | epoch=0:00:01 | elapsed=0:00:31 | ETA max=0:03:34 | patience=16/25 | ETA no improvement=0:00:11
+[run_0] | Epoch 30/200 | val_loss=0.406195 | val_mae_8=569.565 | epoch=0:00:01 | elapsed=0:00:37 | ETA max=0:03:28 | patience=21/25 | ETA no improvement=0:00:05
+
+Training finished
+Epochs: 33/200 | Duration: 0:00:41
+Best epoch: 8 | val_loss=0.333431 | val_mae_8=493.343
+
+Testing best checkpoint...
+Test results | test_loss=0.650135 | test_mae_8=590.266
+[1/2] Completed: run_0
+
+[2/2] Started: run_1 (seed=43)
+
+Training: film | bond_degree | target=8 | seed=43
+Parameters: 1,617,025 | Max epochs: 200 | Patience: 25
+[run_1] | Epoch 1/200 | val_loss=0.565145 | val_mae_8=626.374 | BEST | epoch=0:00:01 | elapsed=0:00:01 | ETA max=0:04:13 | patience=0/25 | ETA no improvement=0:00:32
+[run_1] | Epoch 2/200 | val_loss=0.402889 | val_mae_8=524.549 | BEST | epoch=0:00:01 | elapsed=0:00:03 | ETA max=0:04:10 | patience=0/25 | ETA no improvement=0:00:32
+[run_1] | Epoch 4/200 | val_loss=0.376258 | val_mae_8=548.293 | BEST | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:04:03 | patience=1/25 | ETA no improvement=0:00:30
+[run_1] | Epoch 5/200 | val_loss=0.428603 | val_mae_8=596.138 | epoch=0:00:01 | elapsed=0:00:06 | ETA max=0:04:01 | patience=0/25 | ETA no improvement=0:00:31
+[run_1] | Epoch 10/200 | val_loss=0.377206 | val_mae_8=532.943 | epoch=0:00:01 | elapsed=0:00:12 | ETA max=0:03:56 | patience=5/25 | ETA no improvement=0:00:25
+[run_1] | Epoch 11/200 | val_loss=0.348045 | val_mae_8=477.876 | BEST | epoch=0:00:01 | elapsed=0:00:14 | ETA max=0:03:53 | patience=6/25 | ETA no improvement=0:00:23
+[run_1] | Epoch 13/200 | val_loss=0.343708 | val_mae_8=527.401 | BEST | epoch=0:00:01 | elapsed=0:00:16 | ETA max=0:03:51 | patience=1/25 | ETA no improvement=0:00:30
+[run_1] | Epoch 14/200 | val_loss=0.337198 | val_mae_8=509.019 | BEST | epoch=0:00:01 | elapsed=0:00:17 | ETA max=0:03:49 | patience=0/25 | ETA no improvement=0:00:31
+[run_1] | Epoch 15/200 | val_loss=0.321437 | val_mae_8=455.57 | BEST | epoch=0:00:01 | elapsed=0:00:19 | ETA max=0:03:50 | patience=0/25 | ETA no improvement=0:00:31
+[run_1] | Epoch 20/200 | val_loss=0.382529 | val_mae_8=545.79 | epoch=0:00:01 | elapsed=0:00:25 | ETA max=0:03:42 | patience=4/25 | ETA no improvement=0:00:26
+[run_1] | Epoch 25/200 | val_loss=0.35111 | val_mae_8=491.574 | epoch=0:00:01 | elapsed=0:00:31 | ETA max=0:03:34 | patience=9/25 | ETA no improvement=0:00:20
+[run_1] | Epoch 30/200 | val_loss=0.353872 | val_mae_8=490.565 | epoch=0:00:01 | elapsed=0:00:37 | ETA max=0:03:31 | patience=14/25 | ETA no improvement=0:00:14
+[run_1] | Epoch 35/200 | val_loss=0.406434 | val_mae_8=456.047 | epoch=0:00:01 | elapsed=0:00:43 | ETA max=0:03:24 | patience=19/25 | ETA no improvement=0:00:07
+[run_1] | Epoch 40/200 | val_loss=0.367631 | val_mae_8=491.728 | epoch=0:00:01 | elapsed=0:00:49 | ETA max=0:03:15 | patience=24/25 | ETA no improvement=0:00:01
+
+Training finished
+Epochs: 40/200 | Duration: 0:00:49
+Best epoch: 15 | val_loss=0.321437 | val_mae_8=455.57
+
+Testing best checkpoint...
+Test results | test_loss=0.559356 | test_mae_8=545.931
+[2/2] Completed: run_1
+
+Experiment completed: learning_rate=0.0005_dim_inner=128_num_layers=5
+
+[3/12] Configuration: learning_rate=0.0005_dim_inner=128_num_layers=7
+
+Experiment: learning_rate=0.0005_dim_inner=128_num_layers=7
+Completed runs: 0/2
+
+[1/2] Started: run_0 (seed=42)
+
+Training: film | bond_degree | target=8 | seed=42
+Parameters: 2,407,553 | Max epochs: 200 | Patience: 25
+[run_0] | Epoch 1/200 | val_loss=0.517896 | val_mae_8=580.487 | BEST | epoch=0:00:02 | elapsed=0:00:02 | ETA max=0:06:32 | patience=0/25 | ETA no improvement=0:00:49
+[run_0] | Epoch 4/200 | val_loss=0.358818 | val_mae_8=510.313 | BEST | epoch=0:00:02 | elapsed=0:00:07 | ETA max=0:05:38 | patience=2/25 | ETA no improvement=0:00:40
+[run_0] | Epoch 5/200 | val_loss=0.368638 | val_mae_8=457.169 | epoch=0:00:02 | elapsed=0:00:09 | ETA max=0:05:35 | patience=0/25 | ETA no improvement=0:00:43
+[run_0] | Epoch 10/200 | val_loss=0.352075 | val_mae_8=506.457 | BEST | epoch=0:00:02 | elapsed=0:00:17 | ETA max=0:05:16 | patience=5/25 | ETA no improvement=0:00:33
+[run_0] | Epoch 11/200 | val_loss=0.336593 | val_mae_8=430.771 | BEST | epoch=0:00:02 | elapsed=0:00:19 | ETA max=0:05:15 | patience=0/25 | ETA no improvement=0:00:42
+[run_0] | Epoch 15/200 | val_loss=0.408591 | val_mae_8=580.106 | epoch=0:00:02 | elapsed=0:00:25 | ETA max=0:05:08 | patience=3/25 | ETA no improvement=0:00:37
+[run_0] | Epoch 20/200 | val_loss=0.393003 | val_mae_8=455.618 | epoch=0:00:02 | elapsed=0:00:34 | ETA max=0:04:59 | patience=8/25 | ETA no improvement=0:00:28
+[run_0] | Epoch 25/200 | val_loss=0.407477 | val_mae_8=475.796 | epoch=0:00:02 | elapsed=0:00:42 | ETA max=0:04:52 | patience=13/25 | ETA no improvement=0:00:20
+[run_0] | Epoch 30/200 | val_loss=0.398217 | val_mae_8=525.644 | epoch=0:00:02 | elapsed=0:00:50 | ETA max=0:04:44 | patience=18/25 | ETA no improvement=0:00:12
+[run_0] | Epoch 35/200 | val_loss=0.357281 | val_mae_8=485.818 | epoch=0:00:02 | elapsed=0:00:59 | ETA max=0:04:35 | patience=23/25 | ETA no improvement=0:00:03
+
+Training finished
+Epochs: 36/200 | Duration: 0:01:00
+Best epoch: 11 | val_loss=0.336593 | val_mae_8=430.771
+
+Testing best checkpoint...
+Test results | test_loss=0.51599 | test_mae_8=492.6
+[1/2] Completed: run_0
+
+[2/2] Started: run_1 (seed=43)
+
+Training: film | bond_degree | target=8 | seed=43
+Parameters: 2,407,553 | Max epochs: 200 | Patience: 25
+[run_1] | Epoch 1/200 | val_loss=0.561586 | val_mae_8=624.859 | BEST | epoch=0:00:02 | elapsed=0:00:02 | ETA max=0:06:52 | patience=0/25 | ETA no improvement=0:00:52
+[run_1] | Epoch 2/200 | val_loss=0.374091 | val_mae_8=523.014 | BEST | epoch=0:00:02 | elapsed=0:00:04 | ETA max=0:06:19 | patience=0/25 | ETA no improvement=0:00:48
+[run_1] | Epoch 4/200 | val_loss=0.368732 | val_mae_8=479.265 | BEST | epoch=0:00:02 | elapsed=0:00:07 | ETA max=0:05:57 | patience=1/25 | ETA no improvement=0:00:44
+[run_1] | Epoch 5/200 | val_loss=0.374359 | val_mae_8=468.512 | epoch=0:00:02 | elapsed=0:00:09 | ETA max=0:05:50 | patience=0/25 | ETA no improvement=0:00:45
+[run_1] | Epoch 6/200 | val_loss=0.337785 | val_mae_8=465.613 | BEST | epoch=0:00:02 | elapsed=0:00:11 | ETA max=0:05:33 | patience=1/25 | ETA no improvement=0:00:41
+[run_1] | Epoch 10/200 | val_loss=0.357525 | val_mae_8=474.626 | epoch=0:00:02 | elapsed=0:00:17 | ETA max=0:05:24 | patience=3/25 | ETA no improvement=0:00:37
+[run_1] | Epoch 15/200 | val_loss=0.409231 | val_mae_8=482.553 | epoch=0:00:02 | elapsed=0:00:26 | ETA max=0:05:13 | patience=8/25 | ETA no improvement=0:00:29
+[run_1] | Epoch 20/200 | val_loss=0.418061 | val_mae_8=566.886 | epoch=0:00:02 | elapsed=0:00:35 | ETA max=0:05:09 | patience=13/25 | ETA no improvement=0:00:21
+[run_1] | Epoch 23/200 | val_loss=0.32427 | val_mae_8=471.81 | BEST | epoch=0:00:02 | elapsed=0:00:40 | ETA max=0:05:01 | patience=16/25 | ETA no improvement=0:00:15
+[run_1] | Epoch 25/200 | val_loss=0.37023 | val_mae_8=488.128 | epoch=0:00:02 | elapsed=0:00:43 | ETA max=0:04:57 | patience=1/25 | ETA no improvement=0:00:41
+[run_1] | Epoch 30/200 | val_loss=0.366939 | val_mae_8=518.686 | epoch=0:00:02 | elapsed=0:00:52 | ETA max=0:04:50 | patience=6/25 | ETA no improvement=0:00:32
+[run_1] | Epoch 35/200 | val_loss=0.355713 | val_mae_8=458.385 | epoch=0:00:02 | elapsed=0:01:00 | ETA max=0:04:38 | patience=11/25 | ETA no improvement=0:00:24
+[run_1] | Epoch 40/200 | val_loss=0.354677 | val_mae_8=463.053 | epoch=0:00:02 | elapsed=0:01:08 | ETA max=0:04:29 | patience=16/25 | ETA no improvement=0:00:15
+[run_1] | Epoch 45/200 | val_loss=0.382428 | val_mae_8=531.504 | epoch=0:00:02 | elapsed=0:01:17 | ETA max=0:04:21 | patience=21/25 | ETA no improvement=0:00:07
+
+Training finished
+Epochs: 48/200 | Duration: 0:01:22
+Best epoch: 23 | val_loss=0.32427 | val_mae_8=471.81
+
+Testing best checkpoint...
+Test results | test_loss=0.533043 | test_mae_8=542.478
+[2/2] Completed: run_1
+
+Experiment completed: learning_rate=0.0005_dim_inner=128_num_layers=7
+
+[4/12] Configuration: learning_rate=0.0005_dim_inner=64_num_layers=3
+
+Experiment: learning_rate=0.0005_dim_inner=64_num_layers=3
+Completed runs: 0/2
+
+[1/2] Started: run_0 (seed=42)
+
+Training: film | bond_degree | target=8 | seed=42
+Parameters: 216,641 | Max epochs: 200 | Patience: 25
+[run_0] | Epoch 1/200 | val_loss=0.656323 | val_mae_8=664.169 | BEST | epoch=0:00:01 | elapsed=0:00:01 | ETA max=0:03:44 | patience=0/25 | ETA no improvement=0:00:28
+[run_0] | Epoch 2/200 | val_loss=0.466885 | val_mae_8=542.254 | BEST | epoch=0:00:01 | elapsed=0:00:02 | ETA max=0:03:12 | patience=0/25 | ETA no improvement=0:00:24
+[run_0] | Epoch 3/200 | val_loss=0.382928 | val_mae_8=497.769 | BEST | epoch=0:00:01 | elapsed=0:00:03 | ETA max=0:03:02 | patience=0/25 | ETA no improvement=0:00:23
+[run_0] | Epoch 5/200 | val_loss=0.372425 | val_mae_8=549.418 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:02:51 | patience=1/25 | ETA no improvement=0:00:21
+[run_0] | Epoch 6/200 | val_loss=0.357127 | val_mae_8=508.627 | BEST | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:02:38 | patience=0/25 | ETA no improvement=0:00:20
+[run_0] | Epoch 10/200 | val_loss=0.439188 | val_mae_8=633.306 | epoch=0:00:01 | elapsed=0:00:08 | ETA max=0:02:34 | patience=3/25 | ETA no improvement=0:00:18
+[run_0] | Epoch 12/200 | val_loss=0.328946 | val_mae_8=448.851 | BEST | epoch=0:00:01 | elapsed=0:00:10 | ETA max=0:02:32 | patience=5/25 | ETA no improvement=0:00:16
+[run_0] | Epoch 15/200 | val_loss=0.459603 | val_mae_8=637.874 | epoch=0:00:01 | elapsed=0:00:12 | ETA max=0:02:29 | patience=2/25 | ETA no improvement=0:00:19
+[run_0] | Epoch 20/200 | val_loss=0.402611 | val_mae_8=585.622 | epoch=0:00:01 | elapsed=0:00:17 | ETA max=0:02:32 | patience=7/25 | ETA no improvement=0:00:15
+[run_0] | Epoch 25/200 | val_loss=0.395549 | val_mae_8=574.159 | epoch=0:00:01 | elapsed=0:00:21 | ETA max=0:02:23 | patience=12/25 | ETA no improvement=0:00:11
+[run_0] | Epoch 30/200 | val_loss=0.406415 | val_mae_8=588.51 | epoch=0:00:01 | elapsed=0:00:25 | ETA max=0:02:20 | patience=17/25 | ETA no improvement=0:00:07
+[run_0] | Epoch 35/200 | val_loss=0.381927 | val_mae_8=566.205 | epoch=0:00:01 | elapsed=0:00:29 | ETA max=0:02:16 | patience=22/25 | ETA no improvement=0:00:02
+
+Training finished
+Epochs: 37/200 | Duration: 0:00:31
+Best epoch: 12 | val_loss=0.328946 | val_mae_8=448.851
+
+Testing best checkpoint...
+Test results | test_loss=0.511155 | test_mae_8=497.722
+[1/2] Completed: run_0
+
+[2/2] Started: run_1 (seed=43)
+
+Training: film | bond_degree | target=8 | seed=43
+Parameters: 216,641 | Max epochs: 200 | Patience: 25
+[run_1] | Epoch 1/200 | val_loss=0.679808 | val_mae_8=688.257 | BEST | epoch=0:00:02 | elapsed=0:00:02 | ETA max=0:06:20 | patience=0/25 | ETA no improvement=0:00:48
+[run_1] | Epoch 2/200 | val_loss=0.41704 | val_mae_8=548.391 | BEST | epoch=0:00:01 | elapsed=0:00:03 | ETA max=0:04:30 | patience=0/25 | ETA no improvement=0:00:34
+[run_1] | Epoch 3/200 | val_loss=0.371165 | val_mae_8=459.815 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:03:52 | patience=0/25 | ETA no improvement=0:00:29
+[run_1] | Epoch 4/200 | val_loss=0.355415 | val_mae_8=529.613 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:03:32 | patience=0/25 | ETA no improvement=0:00:27
+[run_1] | Epoch 5/200 | val_loss=0.327792 | val_mae_8=428.379 | BEST | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:03:20 | patience=0/25 | ETA no improvement=0:00:26
+[run_1] | Epoch 10/200 | val_loss=0.356329 | val_mae_8=510.295 | epoch=0:00:01 | elapsed=0:00:09 | ETA max=0:02:37 | patience=4/25 | ETA no improvement=0:00:17
+[run_1] | Epoch 15/200 | val_loss=0.411825 | val_mae_8=591.166 | epoch=0:00:01 | elapsed=0:00:13 | ETA max=0:02:33 | patience=9/25 | ETA no improvement=0:00:13
+[run_1] | Epoch 16/200 | val_loss=0.32397 | val_mae_8=413 | BEST | epoch=0:00:01 | elapsed=0:00:14 | ETA max=0:02:31 | patience=10/25 | ETA no improvement=0:00:12
+[run_1] | Epoch 20/200 | val_loss=0.33652 | val_mae_8=463.735 | epoch=0:00:01 | elapsed=0:00:18 | ETA max=0:02:29 | patience=3/25 | ETA no improvement=0:00:18
+[run_1] | Epoch 25/200 | val_loss=0.336257 | val_mae_8=439.4 | epoch=0:00:01 | elapsed=0:00:22 | ETA max=0:02:21 | patience=8/25 | ETA no improvement=0:00:14
+[run_1] | Epoch 30/200 | val_loss=0.339764 | val_mae_8=440.659 | epoch=0:00:01 | elapsed=0:00:26 | ETA max=0:02:16 | patience=13/25 | ETA no improvement=0:00:10
+[run_1] | Epoch 35/200 | val_loss=0.346809 | val_mae_8=472.399 | epoch=0:00:01 | elapsed=0:00:30 | ETA max=0:02:10 | patience=18/25 | ETA no improvement=0:00:06
+[run_1] | Epoch 40/200 | val_loss=0.348051 | val_mae_8=457.176 | epoch=0:00:01 | elapsed=0:00:34 | ETA max=0:02:10 | patience=23/25 | ETA no improvement=0:00:02
+
+Training finished
+Epochs: 41/200 | Duration: 0:00:34
+Best epoch: 16 | val_loss=0.32397 | val_mae_8=413
+
+Testing best checkpoint...
+Test results | test_loss=0.502377 | test_mae_8=484.55
+[2/2] Completed: run_1
+
+Experiment completed: learning_rate=0.0005_dim_inner=64_num_layers=3
+
+[5/12] Configuration: learning_rate=0.0005_dim_inner=64_num_layers=5
+
+Experiment: learning_rate=0.0005_dim_inner=64_num_layers=5
+Completed runs: 0/2
+
+[1/2] Started: run_0 (seed=42)
+
+Training: film | bond_degree | target=8 | seed=42
+Parameters: 415,297 | Max epochs: 200 | Patience: 25
+[run_0] | Epoch 1/200 | val_loss=0.666857 | val_mae_8=672.86 | BEST | epoch=0:00:01 | elapsed=0:00:01 | ETA max=0:04:21 | patience=0/25 | ETA no improvement=0:00:33
+[run_0] | Epoch 2/200 | val_loss=0.425537 | val_mae_8=537.822 | BEST | epoch=0:00:01 | elapsed=0:00:03 | ETA max=0:04:10 | patience=0/25 | ETA no improvement=0:00:32
+[run_0] | Epoch 4/200 | val_loss=0.33829 | val_mae_8=495.332 | BEST | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:04:11 | patience=1/25 | ETA no improvement=0:00:31
+[run_0] | Epoch 5/200 | val_loss=0.397792 | val_mae_8=589.588 | epoch=0:00:01 | elapsed=0:00:06 | ETA max=0:04:08 | patience=0/25 | ETA no improvement=0:00:32
+[run_0] | Epoch 10/200 | val_loss=0.347031 | val_mae_8=490.901 | epoch=0:00:01 | elapsed=0:00:13 | ETA max=0:03:56 | patience=5/25 | ETA no improvement=0:00:25
+[run_0] | Epoch 15/200 | val_loss=0.371407 | val_mae_8=535.548 | epoch=0:00:01 | elapsed=0:00:19 | ETA max=0:03:51 | patience=10/25 | ETA no improvement=0:00:19
+[run_0] | Epoch 20/200 | val_loss=0.354282 | val_mae_8=480.883 | epoch=0:00:01 | elapsed=0:00:25 | ETA max=0:03:47 | patience=15/25 | ETA no improvement=0:00:13
+[run_0] | Epoch 25/200 | val_loss=0.33858 | val_mae_8=492.944 | epoch=0:00:01 | elapsed=0:00:31 | ETA max=0:03:39 | patience=20/25 | ETA no improvement=0:00:06
+
+Training finished
+Epochs: 29/200 | Duration: 0:00:36
+Best epoch: 4 | val_loss=0.33829 | val_mae_8=495.332
+
+Testing best checkpoint...
+Test results | test_loss=0.596923 | test_mae_8=571.583
+[1/2] Completed: run_0
+
+[2/2] Started: run_1 (seed=43)
+
+Training: film | bond_degree | target=8 | seed=43
+Parameters: 415,297 | Max epochs: 200 | Patience: 25
+[run_1] | Epoch 1/200 | val_loss=0.632352 | val_mae_8=636.05 | BEST | epoch=0:00:02 | elapsed=0:00:02 | ETA max=0:05:29 | patience=0/25 | ETA no improvement=0:00:41
+[run_1] | Epoch 2/200 | val_loss=0.486862 | val_mae_8=621.346 | BEST | epoch=0:00:01 | elapsed=0:00:03 | ETA max=0:04:47 | patience=0/25 | ETA no improvement=0:00:36
+[run_1] | Epoch 3/200 | val_loss=0.409937 | val_mae_8=573.297 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:04:32 | patience=0/25 | ETA no improvement=0:00:34
+[run_1] | Epoch 4/200 | val_loss=0.375511 | val_mae_8=547.456 | BEST | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:04:18 | patience=0/25 | ETA no improvement=0:00:33
+[run_1] | Epoch 5/200 | val_loss=0.383418 | val_mae_8=533.898 | epoch=0:00:01 | elapsed=0:00:07 | ETA max=0:04:14 | patience=0/25 | ETA no improvement=0:00:33
+[run_1] | Epoch 8/200 | val_loss=0.372123 | val_mae_8=507.863 | BEST | epoch=0:00:01 | elapsed=0:00:10 | ETA max=0:03:55 | patience=3/25 | ETA no improvement=0:00:27
+[run_1] | Epoch 10/200 | val_loss=0.407598 | val_mae_8=556.729 | epoch=0:00:01 | elapsed=0:00:13 | ETA max=0:03:59 | patience=1/25 | ETA no improvement=0:00:30
+[run_1] | Epoch 12/200 | val_loss=0.36392 | val_mae_8=461.507 | BEST | epoch=0:00:01 | elapsed=0:00:15 | ETA max=0:03:58 | patience=3/25 | ETA no improvement=0:00:28
+[run_1] | Epoch 13/200 | val_loss=0.360187 | val_mae_8=514.938 | BEST | epoch=0:00:01 | elapsed=0:00:17 | ETA max=0:03:55 | patience=0/25 | ETA no improvement=0:00:31
+[run_1] | Epoch 14/200 | val_loss=0.352068 | val_mae_8=504.542 | BEST | epoch=0:00:01 | elapsed=0:00:18 | ETA max=0:03:53 | patience=0/25 | ETA no improvement=0:00:31
+[run_1] | Epoch 15/200 | val_loss=0.377148 | val_mae_8=411.25 | epoch=0:00:01 | elapsed=0:00:19 | ETA max=0:03:50 | patience=0/25 | ETA no improvement=0:00:31
+[run_1] | Epoch 16/200 | val_loss=0.342107 | val_mae_8=432.471 | BEST | epoch=0:00:01 | elapsed=0:00:20 | ETA max=0:03:48 | patience=1/25 | ETA no improvement=0:00:30
+[run_1] | Epoch 20/200 | val_loss=0.353448 | val_mae_8=509.98 | epoch=0:00:01 | elapsed=0:00:25 | ETA max=0:03:43 | patience=3/25 | ETA no improvement=0:00:27
+[run_1] | Epoch 22/200 | val_loss=0.33572 | val_mae_8=445.255 | BEST | epoch=0:00:01 | elapsed=0:00:28 | ETA max=0:03:35 | patience=5/25 | ETA no improvement=0:00:24
+[run_1] | Epoch 25/200 | val_loss=0.363923 | val_mae_8=462.366 | epoch=0:00:01 | elapsed=0:00:31 | ETA max=0:03:27 | patience=2/25 | ETA no improvement=0:00:27
+[run_1] | Epoch 30/200 | val_loss=0.357296 | val_mae_8=508.23 | epoch=0:00:01 | elapsed=0:00:37 | ETA max=0:03:32 | patience=7/25 | ETA no improvement=0:00:22
+[run_1] | Epoch 35/200 | val_loss=0.364735 | val_mae_8=445.896 | epoch=0:00:01 | elapsed=0:00:44 | ETA max=0:03:26 | patience=12/25 | ETA no improvement=0:00:16
+[run_1] | Epoch 40/200 | val_loss=0.38832 | val_mae_8=514.76 | epoch=0:00:01 | elapsed=0:00:50 | ETA max=0:03:21 | patience=17/25 | ETA no improvement=0:00:10
+[run_1] | Epoch 45/200 | val_loss=0.368453 | val_mae_8=440.348 | epoch=0:00:01 | elapsed=0:00:56 | ETA max=0:03:14 | patience=22/25 | ETA no improvement=0:00:04
+[run_1] | Epoch 46/200 | val_loss=0.326863 | val_mae_8=418.507 | BEST | epoch=0:00:01 | elapsed=0:00:57 | ETA max=0:03:13 | patience=23/25 | ETA no improvement=0:00:03
+[run_1] | Epoch 50/200 | val_loss=0.362297 | val_mae_8=420.162 | epoch=0:00:01 | elapsed=0:01:02 | ETA max=0:03:06 | patience=3/25 | ETA no improvement=0:00:27
+[run_1] | Epoch 55/200 | val_loss=0.37782 | val_mae_8=510.534 | epoch=0:00:01 | elapsed=0:01:09 | ETA max=0:03:03 | patience=8/25 | ETA no improvement=0:00:21
+[run_1] | Epoch 60/200 | val_loss=0.365038 | val_mae_8=474.922 | epoch=0:00:01 | elapsed=0:01:15 | ETA max=0:02:53 | patience=13/25 | ETA no improvement=0:00:15
+[run_1] | Epoch 65/200 | val_loss=0.372509 | val_mae_8=447.107 | epoch=0:00:01 | elapsed=0:01:21 | ETA max=0:02:49 | patience=18/25 | ETA no improvement=0:00:09
+[run_1] | Epoch 70/200 | val_loss=0.372917 | val_mae_8=463.397 | epoch=0:00:01 | elapsed=0:01:27 | ETA max=0:02:41 | patience=23/25 | ETA no improvement=0:00:02
+
+Training finished
+Epochs: 71/200 | Duration: 0:01:29
+Best epoch: 46 | val_loss=0.326863 | val_mae_8=418.507
+
+Testing best checkpoint...
+Test results | test_loss=0.548525 | test_mae_8=480.191
+[2/2] Completed: run_1
+
+Experiment completed: learning_rate=0.0005_dim_inner=64_num_layers=5
+
+[6/12] Configuration: learning_rate=0.0005_dim_inner=64_num_layers=7
+
+Experiment: learning_rate=0.0005_dim_inner=64_num_layers=7
+Completed runs: 0/2
+
+[1/2] Started: run_0 (seed=42)
+
+Training: film | bond_degree | target=8 | seed=42
+Parameters: 613,953 | Max epochs: 200 | Patience: 25
+[run_0] | Epoch 1/200 | val_loss=0.707104 | val_mae_8=680.961 | BEST | epoch=0:00:02 | elapsed=0:00:02 | ETA max=0:06:03 | patience=0/25 | ETA no improvement=0:00:46
+[run_0] | Epoch 2/200 | val_loss=0.523693 | val_mae_8=606.693 | BEST | epoch=0:00:02 | elapsed=0:00:04 | ETA max=0:05:47 | patience=0/25 | ETA no improvement=0:00:44
+[run_0] | Epoch 3/200 | val_loss=0.478885 | val_mae_8=587.788 | BEST | epoch=0:00:02 | elapsed=0:00:05 | ETA max=0:05:42 | patience=0/25 | ETA no improvement=0:00:43
+[run_0] | Epoch 4/200 | val_loss=0.389969 | val_mae_8=528.068 | BEST | epoch=0:00:02 | elapsed=0:00:07 | ETA max=0:05:39 | patience=0/25 | ETA no improvement=0:00:43
+[run_0] | Epoch 5/200 | val_loss=0.387084 | val_mae_8=535.067 | BEST | epoch=0:00:02 | elapsed=0:00:09 | ETA max=0:05:36 | patience=0/25 | ETA no improvement=0:00:43
+[run_0] | Epoch 6/200 | val_loss=0.370373 | val_mae_8=523.317 | BEST | epoch=0:00:02 | elapsed=0:00:10 | ETA max=0:05:29 | patience=0/25 | ETA no improvement=0:00:42
+[run_0] | Epoch 7/200 | val_loss=0.358204 | val_mae_8=494.915 | BEST | epoch=0:00:02 | elapsed=0:00:12 | ETA max=0:05:29 | patience=0/25 | ETA no improvement=0:00:43
+[run_0] | Epoch 10/200 | val_loss=0.385233 | val_mae_8=529.466 | epoch=0:00:02 | elapsed=0:00:17 | ETA max=0:05:22 | patience=2/25 | ETA no improvement=0:00:39
+[run_0] | Epoch 13/200 | val_loss=0.342938 | val_mae_8=472.99 | BEST | epoch=0:00:02 | elapsed=0:00:22 | ETA max=0:05:15 | patience=5/25 | ETA no improvement=0:00:34
+[run_0] | Epoch 15/200 | val_loss=0.350091 | val_mae_8=441.375 | epoch=0:00:02 | elapsed=0:00:25 | ETA max=0:05:12 | patience=1/25 | ETA no improvement=0:00:40
+[run_0] | Epoch 18/200 | val_loss=0.335324 | val_mae_8=469.607 | BEST | epoch=0:00:02 | elapsed=0:00:31 | ETA max=0:05:07 | patience=4/25 | ETA no improvement=0:00:35
+[run_0] | Epoch 19/200 | val_loss=0.318691 | val_mae_8=431.172 | BEST | epoch=0:00:02 | elapsed=0:00:32 | ETA max=0:05:05 | patience=0/25 | ETA no improvement=0:00:42
+[run_0] | Epoch 20/200 | val_loss=0.316491 | val_mae_8=436.772 | BEST | epoch=0:00:02 | elapsed=0:00:34 | ETA max=0:05:03 | patience=0/25 | ETA no improvement=0:00:42
+[run_0] | Epoch 25/200 | val_loss=0.365623 | val_mae_8=427.51 | epoch=0:00:02 | elapsed=0:00:42 | ETA max=0:04:59 | patience=4/25 | ETA no improvement=0:00:36
+[run_0] | Epoch 30/200 | val_loss=0.36523 | val_mae_8=493.547 | epoch=0:00:02 | elapsed=0:00:51 | ETA max=0:04:45 | patience=9/25 | ETA no improvement=0:00:27
+[run_0] | Epoch 35/200 | val_loss=0.335423 | val_mae_8=460.012 | epoch=0:00:02 | elapsed=0:00:59 | ETA max=0:04:40 | patience=14/25 | ETA no improvement=0:00:19
+[run_0] | Epoch 40/200 | val_loss=0.351418 | val_mae_8=460.915 | epoch=0:00:02 | elapsed=0:01:08 | ETA max=0:04:29 | patience=19/25 | ETA no improvement=0:00:10
+[run_0] | Epoch 45/200 | val_loss=0.355397 | val_mae_8=470.684 | epoch=0:00:02 | elapsed=0:01:16 | ETA max=0:04:20 | patience=24/25 | ETA no improvement=0:00:02
+
+Training finished
+Epochs: 45/200 | Duration: 0:01:16
+Best epoch: 20 | val_loss=0.316491 | val_mae_8=436.772
+
+Testing best checkpoint...
+Test results | test_loss=0.543634 | test_mae_8=513.414
+[1/2] Completed: run_0
+
+[2/2] Started: run_1 (seed=43)
+
+Training: film | bond_degree | target=8 | seed=43
+Parameters: 613,953 | Max epochs: 200 | Patience: 25
+[run_1] | Epoch 1/200 | val_loss=0.688489 | val_mae_8=674.095 | BEST | epoch=0:00:02 | elapsed=0:00:02 | ETA max=0:05:55 | patience=0/25 | ETA no improvement=0:00:45
+[run_1] | Epoch 2/200 | val_loss=0.495395 | val_mae_8=599.428 | BEST | epoch=0:00:02 | elapsed=0:00:03 | ETA max=0:05:41 | patience=0/25 | ETA no improvement=0:00:43
+[run_1] | Epoch 3/200 | val_loss=0.448246 | val_mae_8=594.514 | BEST | epoch=0:00:02 | elapsed=0:00:05 | ETA max=0:05:35 | patience=0/25 | ETA no improvement=0:00:42
+[run_1] | Epoch 4/200 | val_loss=0.440707 | val_mae_8=598.479 | BEST | epoch=0:00:02 | elapsed=0:00:07 | ETA max=0:05:31 | patience=0/25 | ETA no improvement=0:00:42
+[run_1] | Epoch 5/200 | val_loss=0.407298 | val_mae_8=581.802 | BEST | epoch=0:00:02 | elapsed=0:00:08 | ETA max=0:05:29 | patience=0/25 | ETA no improvement=0:00:42
+[run_1] | Epoch 6/200 | val_loss=0.356479 | val_mae_8=513.445 | BEST | epoch=0:00:02 | elapsed=0:00:10 | ETA max=0:05:23 | patience=0/25 | ETA no improvement=0:00:42
+[run_1] | Epoch 7/200 | val_loss=0.330507 | val_mae_8=485.618 | BEST | epoch=0:00:02 | elapsed=0:00:12 | ETA max=0:05:23 | patience=0/25 | ETA no improvement=0:00:42
+[run_1] | Epoch 10/200 | val_loss=0.342179 | val_mae_8=448.376 | epoch=0:00:02 | elapsed=0:00:17 | ETA max=0:05:16 | patience=2/25 | ETA no improvement=0:00:38
+[run_1] | Epoch 15/200 | val_loss=0.371983 | val_mae_8=446.515 | epoch=0:00:02 | elapsed=0:00:25 | ETA max=0:05:04 | patience=7/25 | ETA no improvement=0:00:30
+[run_1] | Epoch 20/200 | val_loss=0.370602 | val_mae_8=445.233 | epoch=0:00:02 | elapsed=0:00:33 | ETA max=0:05:01 | patience=12/25 | ETA no improvement=0:00:22
+[run_1] | Epoch 25/200 | val_loss=0.379578 | val_mae_8=494.329 | epoch=0:00:02 | elapsed=0:00:42 | ETA max=0:04:52 | patience=17/25 | ETA no improvement=0:00:13
+[run_1] | Epoch 30/200 | val_loss=0.364919 | val_mae_8=446.44 | epoch=0:00:02 | elapsed=0:00:50 | ETA max=0:04:45 | patience=22/25 | ETA no improvement=0:00:05
+
+Training finished
+Epochs: 32/200 | Duration: 0:00:53
+Best epoch: 7 | val_loss=0.330507 | val_mae_8=485.618
+
+Testing best checkpoint...
+Test results | test_loss=0.527259 | test_mae_8=573.564
+[2/2] Completed: run_1
+
+Experiment completed: learning_rate=0.0005_dim_inner=64_num_layers=7
+
+[7/12] Configuration: learning_rate=0.001_dim_inner=128_num_layers=3
+
+Experiment: learning_rate=0.001_dim_inner=128_num_layers=3
+Completed runs: 0/2
+
+[1/2] Started: run_0 (seed=42)
+
+Training: film | bond_degree | target=8 | seed=42
+Parameters: 826,497 | Max epochs: 200 | Patience: 25
+[run_0] | Epoch 1/200 | val_loss=0.693547 | val_mae_8=769.65 | BEST | epoch=0:00:01 | elapsed=0:00:01 | ETA max=0:03:45 | patience=0/25 | ETA no improvement=0:00:28
+[run_0] | Epoch 2/200 | val_loss=0.423859 | val_mae_8=617.579 | BEST | epoch=0:00:01 | elapsed=0:00:02 | ETA max=0:03:14 | patience=0/25 | ETA no improvement=0:00:25
+[run_0] | Epoch 3/200 | val_loss=0.378093 | val_mae_8=509.462 | BEST | epoch=0:00:01 | elapsed=0:00:03 | ETA max=0:03:01 | patience=0/25 | ETA no improvement=0:00:23
+[run_0] | Epoch 4/200 | val_loss=0.340329 | val_mae_8=432.777 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:02:52 | patience=0/25 | ETA no improvement=0:00:22
+[run_0] | Epoch 5/200 | val_loss=0.613788 | val_mae_8=750.93 | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:02:48 | patience=0/25 | ETA no improvement=0:00:22
+[run_0] | Epoch 10/200 | val_loss=0.341994 | val_mae_8=467.908 | epoch=0:00:01 | elapsed=0:00:08 | ETA max=0:02:35 | patience=5/25 | ETA no improvement=0:00:16
+[run_0] | Epoch 12/200 | val_loss=0.336057 | val_mae_8=491.281 | BEST | epoch=0:00:01 | elapsed=0:00:10 | ETA max=0:02:31 | patience=7/25 | ETA no improvement=0:00:14
+[run_0] | Epoch 15/200 | val_loss=0.335644 | val_mae_8=474.522 | BEST | epoch=0:00:01 | elapsed=0:00:12 | ETA max=0:02:29 | patience=2/25 | ETA no improvement=0:00:19
+[run_0] | Epoch 20/200 | val_loss=0.355214 | val_mae_8=517.675 | epoch=0:00:01 | elapsed=0:00:16 | ETA max=0:02:25 | patience=4/25 | ETA no improvement=0:00:17
+[run_0] | Epoch 25/200 | val_loss=0.359469 | val_mae_8=538.968 | epoch=0:00:01 | elapsed=0:00:20 | ETA max=0:02:21 | patience=9/25 | ETA no improvement=0:00:13
+[run_0] | Epoch 30/200 | val_loss=0.375994 | val_mae_8=554.37 | epoch=0:00:01 | elapsed=0:00:24 | ETA max=0:02:17 | patience=14/25 | ETA no improvement=0:00:09
+[run_0] | Epoch 35/200 | val_loss=0.350186 | val_mae_8=471.801 | epoch=0:00:01 | elapsed=0:00:28 | ETA max=0:02:12 | patience=19/25 | ETA no improvement=0:00:05
+[run_0] | Epoch 40/200 | val_loss=0.378877 | val_mae_8=564.744 | epoch=0:00:01 | elapsed=0:00:32 | ETA max=0:02:09 | patience=24/25 | ETA no improvement=0:00:01
+
+Training finished
+Epochs: 40/200 | Duration: 0:00:32
+Best epoch: 15 | val_loss=0.335644 | val_mae_8=474.522
+
+Testing best checkpoint...
+Test results | test_loss=0.508533 | test_mae_8=529.43
+[1/2] Completed: run_0
+
+[2/2] Started: run_1 (seed=43)
+
+Training: film | bond_degree | target=8 | seed=43
+Parameters: 826,497 | Max epochs: 200 | Patience: 25
+[run_1] | Epoch 1/200 | val_loss=0.546489 | val_mae_8=627.017 | BEST | epoch=0:00:01 | elapsed=0:00:01 | ETA max=0:04:41 | patience=0/25 | ETA no improvement=0:00:35
+[run_1] | Epoch 2/200 | val_loss=0.380483 | val_mae_8=480.895 | BEST | epoch=0:00:01 | elapsed=0:00:02 | ETA max=0:03:26 | patience=0/25 | ETA no improvement=0:00:26
+[run_1] | Epoch 4/200 | val_loss=0.358845 | val_mae_8=554.064 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:03:00 | patience=1/25 | ETA no improvement=0:00:22
+[run_1] | Epoch 5/200 | val_loss=0.348224 | val_mae_8=531.667 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:02:54 | patience=0/25 | ETA no improvement=0:00:22
+[run_1] | Epoch 8/200 | val_loss=0.343524 | val_mae_8=514.535 | BEST | epoch=0:00:01 | elapsed=0:00:07 | ETA max=0:02:34 | patience=2/25 | ETA no improvement=0:00:18
+[run_1] | Epoch 10/200 | val_loss=0.350086 | val_mae_8=422.982 | epoch=0:00:01 | elapsed=0:00:09 | ETA max=0:02:33 | patience=1/25 | ETA no improvement=0:00:19
+[run_1] | Epoch 13/200 | val_loss=0.326313 | val_mae_8=453.324 | BEST | epoch=0:00:01 | elapsed=0:00:11 | ETA max=0:02:33 | patience=4/25 | ETA no improvement=0:00:17
+[run_1] | Epoch 15/200 | val_loss=0.372982 | val_mae_8=516.428 | epoch=0:00:01 | elapsed=0:00:13 | ETA max=0:02:31 | patience=1/25 | ETA no improvement=0:00:20
+[run_1] | Epoch 16/200 | val_loss=0.32409 | val_mae_8=482.375 | BEST | epoch=0:00:01 | elapsed=0:00:13 | ETA max=0:02:30 | patience=2/25 | ETA no improvement=0:00:19
+[run_1] | Epoch 20/200 | val_loss=0.338431 | val_mae_8=415.617 | epoch=0:00:01 | elapsed=0:00:17 | ETA max=0:02:24 | patience=3/25 | ETA no improvement=0:00:18
+[run_1] | Epoch 25/200 | val_loss=0.337276 | val_mae_8=429.743 | epoch=0:00:01 | elapsed=0:00:21 | ETA max=0:02:21 | patience=8/25 | ETA no improvement=0:00:14
+[run_1] | Epoch 30/200 | val_loss=0.451853 | val_mae_8=642.295 | epoch=0:00:01 | elapsed=0:00:25 | ETA max=0:02:21 | patience=13/25 | ETA no improvement=0:00:10
+[run_1] | Epoch 35/200 | val_loss=0.370475 | val_mae_8=446.244 | epoch=0:00:01 | elapsed=0:00:29 | ETA max=0:02:12 | patience=18/25 | ETA no improvement=0:00:06
+[run_1] | Epoch 40/200 | val_loss=0.384288 | val_mae_8=470.558 | epoch=0:00:01 | elapsed=0:00:33 | ETA max=0:02:11 | patience=23/25 | ETA no improvement=0:00:02
+
+Training finished
+Epochs: 41/200 | Duration: 0:00:34
+Best epoch: 16 | val_loss=0.32409 | val_mae_8=482.375
+
+Testing best checkpoint...
+Test results | test_loss=0.488919 | test_mae_8=527.585
+[2/2] Completed: run_1
+
+Experiment completed: learning_rate=0.001_dim_inner=128_num_layers=3
+
+[8/12] Configuration: learning_rate=0.001_dim_inner=128_num_layers=5
+
+Experiment: learning_rate=0.001_dim_inner=128_num_layers=5
+Completed runs: 0/2
+
+[1/2] Started: run_0 (seed=42)
+
+Training: film | bond_degree | target=8 | seed=42
+Parameters: 1,617,025 | Max epochs: 200 | Patience: 25
+[run_0] | Epoch 1/200 | val_loss=0.557753 | val_mae_8=621.713 | BEST | epoch=0:00:01 | elapsed=0:00:01 | ETA max=0:04:19 | patience=0/25 | ETA no improvement=0:00:33
+[run_0] | Epoch 3/200 | val_loss=0.530274 | val_mae_8=651.851 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:04:05 | patience=1/25 | ETA no improvement=0:00:30
+[run_0] | Epoch 4/200 | val_loss=0.376494 | val_mae_8=539.831 | BEST | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:04:03 | patience=0/25 | ETA no improvement=0:00:31
+[run_0] | Epoch 5/200 | val_loss=0.311661 | val_mae_8=463.995 | BEST | epoch=0:00:01 | elapsed=0:00:06 | ETA max=0:04:01 | patience=0/25 | ETA no improvement=0:00:31
+[run_0] | Epoch 8/200 | val_loss=0.309351 | val_mae_8=424.51 | BEST | epoch=0:00:01 | elapsed=0:00:10 | ETA max=0:03:57 | patience=2/25 | ETA no improvement=0:00:28
+[run_0] | Epoch 10/200 | val_loss=0.402445 | val_mae_8=554.942 | epoch=0:00:01 | elapsed=0:00:12 | ETA max=0:03:56 | patience=1/25 | ETA no improvement=0:00:30
+[run_0] | Epoch 15/200 | val_loss=0.370478 | val_mae_8=501.559 | epoch=0:00:01 | elapsed=0:00:18 | ETA max=0:03:45 | patience=6/25 | ETA no improvement=0:00:23
+[run_0] | Epoch 20/200 | val_loss=0.382894 | val_mae_8=448.141 | epoch=0:00:01 | elapsed=0:00:25 | ETA max=0:03:43 | patience=11/25 | ETA no improvement=0:00:17
+[run_0] | Epoch 25/200 | val_loss=0.373242 | val_mae_8=508.53 | epoch=0:00:01 | elapsed=0:00:31 | ETA max=0:03:36 | patience=16/25 | ETA no improvement=0:00:11
+[run_0] | Epoch 30/200 | val_loss=0.396584 | val_mae_8=541.141 | epoch=0:00:01 | elapsed=0:00:37 | ETA max=0:03:30 | patience=21/25 | ETA no improvement=0:00:05
+
+Training finished
+Epochs: 33/200 | Duration: 0:00:41
+Best epoch: 8 | val_loss=0.309351 | val_mae_8=424.51
+
+Testing best checkpoint...
+Test results | test_loss=0.538675 | test_mae_8=496.503
+[1/2] Completed: run_0
+
+[2/2] Started: run_1 (seed=43)
+
+Training: film | bond_degree | target=8 | seed=43
+Parameters: 1,617,025 | Max epochs: 200 | Patience: 25
+[run_1] | Epoch 1/200 | val_loss=0.596507 | val_mae_8=700.382 | BEST | epoch=0:00:01 | elapsed=0:00:01 | ETA max=0:04:10 | patience=0/25 | ETA no improvement=0:00:31
+[run_1] | Epoch 4/200 | val_loss=0.368243 | val_mae_8=495.648 | BEST | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:04:07 | patience=2/25 | ETA no improvement=0:00:29
+[run_1] | Epoch 5/200 | val_loss=0.352495 | val_mae_8=466.695 | BEST | epoch=0:00:01 | elapsed=0:00:06 | ETA max=0:04:06 | patience=0/25 | ETA no improvement=0:00:32
+[run_1] | Epoch 6/200 | val_loss=0.348635 | val_mae_8=474.944 | BEST | epoch=0:00:01 | elapsed=0:00:08 | ETA max=0:04:04 | patience=0/25 | ETA no improvement=0:00:31
+[run_1] | Epoch 10/200 | val_loss=0.348752 | val_mae_8=411.481 | epoch=0:00:01 | elapsed=0:00:12 | ETA max=0:03:52 | patience=3/25 | ETA no improvement=0:00:27
+[run_1] | Epoch 11/200 | val_loss=0.333481 | val_mae_8=468.027 | BEST | epoch=0:00:01 | elapsed=0:00:14 | ETA max=0:03:51 | patience=4/25 | ETA no improvement=0:00:26
+[run_1] | Epoch 15/200 | val_loss=0.359751 | val_mae_8=505.987 | epoch=0:00:01 | elapsed=0:00:19 | ETA max=0:03:47 | patience=3/25 | ETA no improvement=0:00:27
+[run_1] | Epoch 20/200 | val_loss=0.370353 | val_mae_8=508.466 | epoch=0:00:01 | elapsed=0:00:25 | ETA max=0:03:39 | patience=8/25 | ETA no improvement=0:00:21
+[run_1] | Epoch 25/200 | val_loss=0.368815 | val_mae_8=509.398 | epoch=0:00:01 | elapsed=0:00:31 | ETA max=0:03:35 | patience=13/25 | ETA no improvement=0:00:15
+[run_1] | Epoch 30/200 | val_loss=0.389405 | val_mae_8=535.835 | epoch=0:00:01 | elapsed=0:00:37 | ETA max=0:03:27 | patience=18/25 | ETA no improvement=0:00:09
+[run_1] | Epoch 35/200 | val_loss=0.40242 | val_mae_8=462.888 | epoch=0:00:01 | elapsed=0:00:43 | ETA max=0:03:31 | patience=23/25 | ETA no improvement=0:00:03
+
+Training finished
+Epochs: 36/200 | Duration: 0:00:45
+Best epoch: 11 | val_loss=0.333481 | val_mae_8=468.027
+
+Testing best checkpoint...
+Test results | test_loss=0.504885 | test_mae_8=513.864
+[2/2] Completed: run_1
+
+Experiment completed: learning_rate=0.001_dim_inner=128_num_layers=5
+
+[9/12] Configuration: learning_rate=0.001_dim_inner=128_num_layers=7
+
+Experiment: learning_rate=0.001_dim_inner=128_num_layers=7
+Completed runs: 0/2
+
+[1/2] Started: run_0 (seed=42)
+
+Training: film | bond_degree | target=8 | seed=42
+Parameters: 2,407,553 | Max epochs: 200 | Patience: 25
+[run_0] | Epoch 1/200 | val_loss=0.464806 | val_mae_8=572.303 | BEST | epoch=0:00:02 | elapsed=0:00:02 | ETA max=0:06:28 | patience=0/25 | ETA no improvement=0:00:49
+[run_0] | Epoch 3/200 | val_loss=0.402578 | val_mae_8=511.269 | BEST | epoch=0:00:02 | elapsed=0:00:05 | ETA max=0:05:45 | patience=1/25 | ETA no improvement=0:00:42
+[run_0] | Epoch 4/200 | val_loss=0.35643 | val_mae_8=479.624 | BEST | epoch=0:00:02 | elapsed=0:00:07 | ETA max=0:05:41 | patience=0/25 | ETA no improvement=0:00:43
+[run_0] | Epoch 5/200 | val_loss=0.428119 | val_mae_8=566.728 | epoch=0:00:02 | elapsed=0:00:09 | ETA max=0:05:35 | patience=0/25 | ETA no improvement=0:00:43
+[run_0] | Epoch 10/200 | val_loss=0.40973 | val_mae_8=469.315 | epoch=0:00:02 | elapsed=0:00:17 | ETA max=0:05:09 | patience=5/25 | ETA no improvement=0:00:33
+[run_0] | Epoch 11/200 | val_loss=0.344166 | val_mae_8=439.977 | BEST | epoch=0:00:02 | elapsed=0:00:18 | ETA max=0:05:09 | patience=6/25 | ETA no improvement=0:00:31
+[run_0] | Epoch 12/200 | val_loss=0.340665 | val_mae_8=464.953 | BEST | epoch=0:00:02 | elapsed=0:00:20 | ETA max=0:05:07 | patience=0/25 | ETA no improvement=0:00:41
+[run_0] | Epoch 13/200 | val_loss=0.338089 | val_mae_8=457.785 | BEST | epoch=0:00:02 | elapsed=0:00:22 | ETA max=0:05:07 | patience=0/25 | ETA no improvement=0:00:41
+[run_0] | Epoch 15/200 | val_loss=0.371169 | val_mae_8=511.148 | epoch=0:00:02 | elapsed=0:00:25 | ETA max=0:05:07 | patience=1/25 | ETA no improvement=0:00:40
+[run_0] | Epoch 20/200 | val_loss=0.384279 | val_mae_8=501.817 | epoch=0:00:02 | elapsed=0:00:33 | ETA max=0:05:02 | patience=6/25 | ETA no improvement=0:00:32
+[run_0] | Epoch 25/200 | val_loss=0.445183 | val_mae_8=504.836 | epoch=0:00:02 | elapsed=0:00:42 | ETA max=0:04:52 | patience=11/25 | ETA no improvement=0:00:23
+[run_0] | Epoch 30/200 | val_loss=0.394435 | val_mae_8=504.394 | epoch=0:00:02 | elapsed=0:00:50 | ETA max=0:04:36 | patience=16/25 | ETA no improvement=0:00:15
+[run_0] | Epoch 35/200 | val_loss=0.362988 | val_mae_8=487.833 | epoch=0:00:02 | elapsed=0:00:58 | ETA max=0:04:35 | patience=21/25 | ETA no improvement=0:00:07
+
+Training finished
+Epochs: 38/200 | Duration: 0:01:03
+Best epoch: 13 | val_loss=0.338089 | val_mae_8=457.785
+
+Testing best checkpoint...
+Test results | test_loss=0.549753 | test_mae_8=527.843
+[1/2] Completed: run_0
+
+[2/2] Started: run_1 (seed=43)
+
+Training: film | bond_degree | target=8 | seed=43
+Parameters: 2,407,553 | Max epochs: 200 | Patience: 25
+[run_1] | Epoch 1/200 | val_loss=0.536267 | val_mae_8=656.116 | BEST | epoch=0:00:02 | elapsed=0:00:02 | ETA max=0:05:47 | patience=0/25 | ETA no improvement=0:00:44
+[run_1] | Epoch 3/200 | val_loss=0.373342 | val_mae_8=438.963 | BEST | epoch=0:00:02 | elapsed=0:00:05 | ETA max=0:05:35 | patience=1/25 | ETA no improvement=0:00:41
+[run_1] | Epoch 4/200 | val_loss=0.361026 | val_mae_8=413.327 | BEST | epoch=0:00:02 | elapsed=0:00:07 | ETA max=0:05:31 | patience=0/25 | ETA no improvement=0:00:42
+[run_1] | Epoch 5/200 | val_loss=0.35693 | val_mae_8=407.014 | BEST | epoch=0:00:02 | elapsed=0:00:08 | ETA max=0:05:29 | patience=0/25 | ETA no improvement=0:00:42
+[run_1] | Epoch 10/200 | val_loss=0.35309 | val_mae_8=513.649 | BEST | epoch=0:00:02 | elapsed=0:00:17 | ETA max=0:05:17 | patience=4/25 | ETA no improvement=0:00:35
+[run_1] | Epoch 11/200 | val_loss=0.343488 | val_mae_8=460.739 | BEST | epoch=0:00:02 | elapsed=0:00:18 | ETA max=0:05:16 | patience=0/25 | ETA no improvement=0:00:42
+[run_1] | Epoch 15/200 | val_loss=0.420825 | val_mae_8=547.719 | epoch=0:00:02 | elapsed=0:00:25 | ETA max=0:05:12 | patience=3/25 | ETA no improvement=0:00:37
+[run_1] | Epoch 20/200 | val_loss=0.38373 | val_mae_8=490.576 | epoch=0:00:02 | elapsed=0:00:34 | ETA max=0:05:05 | patience=8/25 | ETA no improvement=0:00:29
+[run_1] | Epoch 25/200 | val_loss=0.396677 | val_mae_8=495.046 | epoch=0:00:02 | elapsed=0:00:42 | ETA max=0:04:55 | patience=13/25 | ETA no improvement=0:00:20
+[run_1] | Epoch 30/200 | val_loss=0.40858 | val_mae_8=548.12 | epoch=0:00:02 | elapsed=0:00:50 | ETA max=0:04:44 | patience=18/25 | ETA no improvement=0:00:12
+[run_1] | Epoch 35/200 | val_loss=0.385944 | val_mae_8=478.34 | epoch=0:00:02 | elapsed=0:00:59 | ETA max=0:04:34 | patience=23/25 | ETA no improvement=0:00:03
+
+Training finished
+Epochs: 36/200 | Duration: 0:01:00
+Best epoch: 11 | val_loss=0.343488 | val_mae_8=460.739
+
+Testing best checkpoint...
+Test results | test_loss=0.527196 | test_mae_8=522.547
+[2/2] Completed: run_1
+
+Experiment completed: learning_rate=0.001_dim_inner=128_num_layers=7
+
+[10/12] Configuration: learning_rate=0.001_dim_inner=64_num_layers=3
+
+Experiment: learning_rate=0.001_dim_inner=64_num_layers=3
+Completed runs: 0/2
+
+[1/2] Started: run_0 (seed=42)
+
+Training: film | bond_degree | target=8 | seed=42
+Parameters: 216,641 | Max epochs: 200 | Patience: 25
+[run_0] | Epoch 1/200 | val_loss=0.775655 | val_mae_8=734.391 | BEST | epoch=0:00:01 | elapsed=0:00:01 | ETA max=0:03:41 | patience=0/25 | ETA no improvement=0:00:28
+[run_0] | Epoch 2/200 | val_loss=0.393195 | val_mae_8=535.734 | BEST | epoch=0:00:01 | elapsed=0:00:02 | ETA max=0:03:11 | patience=0/25 | ETA no improvement=0:00:24
+[run_0] | Epoch 3/200 | val_loss=0.339857 | val_mae_8=449.41 | BEST | epoch=0:00:01 | elapsed=0:00:03 | ETA max=0:03:00 | patience=0/25 | ETA no improvement=0:00:23
+[run_0] | Epoch 5/200 | val_loss=0.450518 | val_mae_8=627.488 | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:02:50 | patience=1/25 | ETA no improvement=0:00:21
+[run_0] | Epoch 6/200 | val_loss=0.339492 | val_mae_8=425.082 | BEST | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:02:37 | patience=2/25 | ETA no improvement=0:00:19
+[run_0] | Epoch 10/200 | val_loss=0.433156 | val_mae_8=612.666 | epoch=0:00:01 | elapsed=0:00:08 | ETA max=0:02:31 | patience=3/25 | ETA no improvement=0:00:17
+[run_0] | Epoch 12/200 | val_loss=0.332702 | val_mae_8=418.937 | BEST | epoch=0:00:01 | elapsed=0:00:10 | ETA max=0:02:32 | patience=5/25 | ETA no improvement=0:00:16
+[run_0] | Epoch 15/200 | val_loss=0.367831 | val_mae_8=526.154 | epoch=0:00:00 | elapsed=0:00:12 | ETA max=0:01:57 | patience=2/25 | ETA no improvement=0:00:15
+[run_0] | Epoch 20/200 | val_loss=0.383193 | val_mae_8=524.335 | epoch=0:00:01 | elapsed=0:00:14 | ETA max=0:01:27 | patience=7/25 | ETA no improvement=0:00:09
+[run_0] | Epoch 25/200 | val_loss=0.385312 | val_mae_8=560.083 | epoch=0:00:01 | elapsed=0:00:18 | ETA max=0:02:20 | patience=12/25 | ETA no improvement=0:00:10
+[run_0] | Epoch 30/200 | val_loss=0.392278 | val_mae_8=574.823 | epoch=0:00:01 | elapsed=0:00:22 | ETA max=0:02:19 | patience=17/25 | ETA no improvement=0:00:07
+[run_0] | Epoch 35/200 | val_loss=0.375508 | val_mae_8=552.846 | epoch=0:00:01 | elapsed=0:00:26 | ETA max=0:02:10 | patience=22/25 | ETA no improvement=0:00:02
+
+Training finished
+Epochs: 37/200 | Duration: 0:00:28
+Best epoch: 12 | val_loss=0.332702 | val_mae_8=418.937
+
+Testing best checkpoint...
+Test results | test_loss=0.497566 | test_mae_8=452.759
+[1/2] Completed: run_0
+
+[2/2] Started: run_1 (seed=43)
+
+Training: film | bond_degree | target=8 | seed=43
+Parameters: 216,641 | Max epochs: 200 | Patience: 25
+[run_1] | Epoch 1/200 | val_loss=0.558221 | val_mae_8=608.982 | BEST | epoch=0:00:01 | elapsed=0:00:01 | ETA max=0:03:35 | patience=0/25 | ETA no improvement=0:00:27
+[run_1] | Epoch 2/200 | val_loss=0.366803 | val_mae_8=502.136 | BEST | epoch=0:00:01 | elapsed=0:00:02 | ETA max=0:03:06 | patience=0/25 | ETA no improvement=0:00:24
+[run_1] | Epoch 4/200 | val_loss=0.323592 | val_mae_8=416.289 | BEST | epoch=0:00:01 | elapsed=0:00:03 | ETA max=0:02:50 | patience=1/25 | ETA no improvement=0:00:21
+[run_1] | Epoch 5/200 | val_loss=0.318683 | val_mae_8=460.171 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:02:46 | patience=0/25 | ETA no improvement=0:00:21
+[run_1] | Epoch 10/200 | val_loss=0.387165 | val_mae_8=555.755 | epoch=0:00:01 | elapsed=0:00:08 | ETA max=0:02:07 | patience=4/25 | ETA no improvement=0:00:14
+[run_1] | Epoch 15/200 | val_loss=0.356009 | val_mae_8=514.804 | epoch=0:00:01 | elapsed=0:00:11 | ETA max=0:02:07 | patience=9/25 | ETA no improvement=0:00:11
+[run_1] | Epoch 20/200 | val_loss=0.335505 | val_mae_8=452.354 | epoch=0:00:01 | elapsed=0:00:14 | ETA max=0:01:58 | patience=14/25 | ETA no improvement=0:00:07
+[run_1] | Epoch 25/200 | val_loss=0.340445 | val_mae_8=433.137 | epoch=0:00:01 | elapsed=0:00:18 | ETA max=0:02:13 | patience=19/25 | ETA no improvement=0:00:05
+[run_1] | Epoch 30/200 | val_loss=0.345178 | val_mae_8=456.636 | epoch=0:00:01 | elapsed=0:00:22 | ETA max=0:01:59 | patience=24/25 | ETA no improvement=0:00:01
+
+Training finished
+Epochs: 30/200 | Duration: 0:00:22
+Best epoch: 5 | val_loss=0.318683 | val_mae_8=460.171
+
+Testing best checkpoint...
+Test results | test_loss=0.52074 | test_mae_8=521.693
+[2/2] Completed: run_1
+
+Experiment completed: learning_rate=0.001_dim_inner=64_num_layers=3
+
+[11/12] Configuration: learning_rate=0.001_dim_inner=64_num_layers=5
+
+Experiment: learning_rate=0.001_dim_inner=64_num_layers=5
+Completed runs: 0/2
+
+[1/2] Started: run_0 (seed=42)
+
+Training: film | bond_degree | target=8 | seed=42
+Parameters: 415,297 | Max epochs: 200 | Patience: 25
+[run_0] | Epoch 1/200 | val_loss=0.662866 | val_mae_8=676.123 | BEST | epoch=0:00:01 | elapsed=0:00:01 | ETA max=0:04:15 | patience=0/25 | ETA no improvement=0:00:32
+[run_0] | Epoch 2/200 | val_loss=0.399397 | val_mae_8=593.504 | BEST | epoch=0:00:01 | elapsed=0:00:02 | ETA max=0:03:56 | patience=0/25 | ETA no improvement=0:00:30
+[run_0] | Epoch 4/200 | val_loss=0.357246 | val_mae_8=413.049 | BEST | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:03:59 | patience=1/25 | ETA no improvement=0:00:29
+[run_0] | Epoch 5/200 | val_loss=0.318675 | val_mae_8=483.583 | BEST | epoch=0:00:01 | elapsed=0:00:06 | ETA max=0:03:59 | patience=0/25 | ETA no improvement=0:00:31
+[run_0] | Epoch 8/200 | val_loss=0.315204 | val_mae_8=469.825 | BEST | epoch=0:00:01 | elapsed=0:00:10 | ETA max=0:04:10 | patience=2/25 | ETA no improvement=0:00:30
+[run_0] | Epoch 10/200 | val_loss=0.348435 | val_mae_8=418.913 | epoch=0:00:01 | elapsed=0:00:13 | ETA max=0:04:08 | patience=1/25 | ETA no improvement=0:00:31
+[run_0] | Epoch 15/200 | val_loss=0.330655 | val_mae_8=469.943 | epoch=0:00:01 | elapsed=0:00:19 | ETA max=0:03:52 | patience=6/25 | ETA no improvement=0:00:24
+[run_0] | Epoch 20/200 | val_loss=0.351077 | val_mae_8=448.066 | epoch=0:00:01 | elapsed=0:00:25 | ETA max=0:03:27 | patience=11/25 | ETA no improvement=0:00:16
+[run_0] | Epoch 25/200 | val_loss=0.341465 | val_mae_8=465.139 | epoch=0:00:01 | elapsed=0:00:31 | ETA max=0:03:39 | patience=16/25 | ETA no improvement=0:00:11
+[run_0] | Epoch 30/200 | val_loss=0.346829 | val_mae_8=469.461 | epoch=0:00:01 | elapsed=0:00:37 | ETA max=0:03:31 | patience=21/25 | ETA no improvement=0:00:05
+
+Training finished
+Epochs: 33/200 | Duration: 0:00:41
+Best epoch: 8 | val_loss=0.315204 | val_mae_8=469.825
+
+Testing best checkpoint...
+Test results | test_loss=0.502956 | test_mae_8=535.339
+[1/2] Completed: run_0
+
+[2/2] Started: run_1 (seed=43)
+
+Training: film | bond_degree | target=8 | seed=43
+Parameters: 415,297 | Max epochs: 200 | Patience: 25
+[run_1] | Epoch 1/200 | val_loss=0.623676 | val_mae_8=659.431 | BEST | epoch=0:00:02 | elapsed=0:00:02 | ETA max=0:05:10 | patience=0/25 | ETA no improvement=0:00:39
+[run_1] | Epoch 2/200 | val_loss=0.424693 | val_mae_8=520.443 | BEST | epoch=0:00:01 | elapsed=0:00:03 | ETA max=0:04:39 | patience=0/25 | ETA no improvement=0:00:35
+[run_1] | Epoch 3/200 | val_loss=0.341197 | val_mae_8=459.991 | BEST | epoch=0:00:01 | elapsed=0:00:04 | ETA max=0:04:28 | patience=0/25 | ETA no improvement=0:00:34
+[run_1] | Epoch 5/200 | val_loss=0.42946 | val_mae_8=613.652 | epoch=0:00:01 | elapsed=0:00:07 | ETA max=0:04:17 | patience=1/25 | ETA no improvement=0:00:32
+[run_1] | Epoch 10/200 | val_loss=0.371268 | val_mae_8=412.242 | epoch=0:00:01 | elapsed=0:00:13 | ETA max=0:03:56 | patience=6/25 | ETA no improvement=0:00:24
+[run_1] | Epoch 13/200 | val_loss=0.337098 | val_mae_8=473.078 | BEST | epoch=0:00:01 | elapsed=0:00:16 | ETA max=0:03:43 | patience=9/25 | ETA no improvement=0:00:19
+[run_1] | Epoch 15/200 | val_loss=0.36551 | val_mae_8=417.08 | epoch=0:00:01 | elapsed=0:00:19 | ETA max=0:03:39 | patience=1/25 | ETA no improvement=0:00:28
+[run_1] | Epoch 20/200 | val_loss=0.371201 | val_mae_8=459.358 | epoch=0:00:01 | elapsed=0:00:25 | ETA max=0:03:51 | patience=6/25 | ETA no improvement=0:00:24
+[run_1] | Epoch 25/200 | val_loss=0.377898 | val_mae_8=453.524 | epoch=0:00:01 | elapsed=0:00:31 | ETA max=0:03:40 | patience=11/25 | ETA no improvement=0:00:18
+[run_1] | Epoch 30/200 | val_loss=0.356266 | val_mae_8=487.07 | epoch=0:00:01 | elapsed=0:00:38 | ETA max=0:03:32 | patience=16/25 | ETA no improvement=0:00:11
+[run_1] | Epoch 35/200 | val_loss=0.380869 | val_mae_8=478.535 | epoch=0:00:01 | elapsed=0:00:45 | ETA max=0:04:00 | patience=21/25 | ETA no improvement=0:00:06
+
+Training finished
+Epochs: 38/200 | Duration: 0:00:48
+Best epoch: 13 | val_loss=0.337098 | val_mae_8=473.078
+
+Testing best checkpoint...
+Test results | test_loss=0.509979 | test_mae_8=541.134
+[2/2] Completed: run_1
+
+Experiment completed: learning_rate=0.001_dim_inner=64_num_layers=5
+
+[12/12] Configuration: learning_rate=0.001_dim_inner=64_num_layers=7
+
+Experiment: learning_rate=0.001_dim_inner=64_num_layers=7
+Completed runs: 0/2
+
+[1/2] Started: run_0 (seed=42)
+
+Training: film | bond_degree | target=8 | seed=42
+Parameters: 613,953 | Max epochs: 200 | Patience: 25
+[run_0] | Epoch 1/200 | val_loss=0.649632 | val_mae_8=661.925 | BEST | epoch=0:00:02 | elapsed=0:00:02 | ETA max=0:05:45 | patience=0/25 | ETA no improvement=0:00:43
+[run_0] | Epoch 2/200 | val_loss=0.467814 | val_mae_8=606.412 | BEST | epoch=0:00:02 | elapsed=0:00:03 | ETA max=0:05:31 | patience=0/25 | ETA no improvement=0:00:42
+[run_0] | Epoch 3/200 | val_loss=0.398732 | val_mae_8=568.024 | BEST | epoch=0:00:01 | elapsed=0:00:05 | ETA max=0:05:18 | patience=0/25 | ETA no improvement=0:00:40
+[run_0] | Epoch 5/200 | val_loss=0.395291 | val_mae_8=575.779 | BEST | epoch=0:00:02 | elapsed=0:00:08 | ETA max=0:05:12 | patience=1/25 | ETA no improvement=0:00:38
+[run_0] | Epoch 6/200 | val_loss=0.346787 | val_mae_8=488.31 | BEST | epoch=0:00:02 | elapsed=0:00:10 | ETA max=0:05:06 | patience=0/25 | ETA no improvement=0:00:39
+[run_0] | Epoch 10/200 | val_loss=0.372461 | val_mae_8=463.622 | epoch=0:00:02 | elapsed=0:00:16 | ETA max=0:05:12 | patience=3/25 | ETA no improvement=0:00:36
+[run_0] | Epoch 15/200 | val_loss=0.373418 | val_mae_8=450.937 | epoch=0:00:02 | elapsed=0:00:24 | ETA max=0:05:02 | patience=8/25 | ETA no improvement=0:00:28
+[run_0] | Epoch 18/200 | val_loss=0.332814 | val_mae_8=429.907 | BEST | epoch=0:00:02 | elapsed=0:00:29 | ETA max=0:04:57 | patience=11/25 | ETA no improvement=0:00:23
+[run_0] | Epoch 20/200 | val_loss=0.341963 | val_mae_8=464.092 | epoch=0:00:02 | elapsed=0:00:32 | ETA max=0:04:52 | patience=1/25 | ETA no improvement=0:00:39
+[run_0] | Epoch 25/200 | val_loss=0.371847 | val_mae_8=413.464 | epoch=0:00:03 | elapsed=0:00:42 | ETA max=0:05:27 | patience=6/25 | ETA no improvement=0:00:35
+[run_0] | Epoch 30/200 | val_loss=0.379491 | val_mae_8=492.006 | epoch=0:00:02 | elapsed=0:00:50 | ETA max=0:04:38 | patience=11/25 | ETA no improvement=0:00:23
+[run_0] | Epoch 35/200 | val_loss=0.35563 | val_mae_8=481.035 | epoch=0:00:02 | elapsed=0:00:58 | ETA max=0:04:30 | patience=16/25 | ETA no improvement=0:00:15
+[run_0] | Epoch 40/200 | val_loss=0.36286 | val_mae_8=479.695 | epoch=0:00:02 | elapsed=0:01:06 | ETA max=0:04:25 | patience=21/25 | ETA no improvement=0:00:07
+
+Training finished
+Epochs: 43/200 | Duration: 0:01:12
+Best epoch: 18 | val_loss=0.332814 | val_mae_8=429.907
+
+Testing best checkpoint...
+Test results | test_loss=0.5436 | test_mae_8=492.022
+[1/2] Completed: run_0
+
+[2/2] Started: run_1 (seed=43)
+
+Training: film | bond_degree | target=8 | seed=43
+Parameters: 613,953 | Max epochs: 200 | Patience: 25
+[run_1] | Epoch 1/200 | val_loss=0.605627 | val_mae_8=651.763 | BEST | epoch=0:00:02 | elapsed=0:00:02 | ETA max=0:06:18 | patience=0/25 | ETA no improvement=0:00:47
+[run_1] | Epoch 2/200 | val_loss=0.376215 | val_mae_8=516.067 | BEST | epoch=0:00:02 | elapsed=0:00:04 | ETA max=0:05:49 | patience=0/25 | ETA no improvement=0:00:44
+[run_1] | Epoch 3/200 | val_loss=0.330843 | val_mae_8=462.366 | BEST | epoch=0:00:02 | elapsed=0:00:05 | ETA max=0:05:39 | patience=0/25 | ETA no improvement=0:00:43
+[run_1] | Epoch 5/200 | val_loss=0.353926 | val_mae_8=412.734 | epoch=0:00:02 | elapsed=0:00:08 | ETA max=0:05:29 | patience=1/25 | ETA no improvement=0:00:40
+[run_1] | Epoch 10/200 | val_loss=0.423464 | val_mae_8=476.898 | epoch=0:00:02 | elapsed=0:00:17 | ETA max=0:05:12 | patience=6/25 | ETA no improvement=0:00:31
+[run_1] | Epoch 15/200 | val_loss=0.36323 | val_mae_8=437.04 | epoch=0:00:02 | elapsed=0:00:25 | ETA max=0:05:03 | patience=11/25 | ETA no improvement=0:00:23
+[run_1] | Epoch 20/200 | val_loss=0.365096 | val_mae_8=426.817 | epoch=0:00:02 | elapsed=0:00:33 | ETA max=0:04:55 | patience=16/25 | ETA no improvement=0:00:15
+[run_1] | Epoch 22/200 | val_loss=0.316084 | val_mae_8=424.544 | BEST | epoch=0:00:02 | elapsed=0:00:36 | ETA max=0:04:50 | patience=18/25 | ETA no improvement=0:00:11
+[run_1] | Epoch 25/200 | val_loss=0.365866 | val_mae_8=434.689 | epoch=0:00:02 | elapsed=0:00:41 | ETA max=0:04:46 | patience=2/25 | ETA no improvement=0:00:38
+[run_1] | Epoch 30/200 | val_loss=0.355985 | val_mae_8=457.309 | epoch=0:00:02 | elapsed=0:00:49 | ETA max=0:04:39 | patience=7/25 | ETA no improvement=0:00:29
+[run_1] | Epoch 35/200 | val_loss=0.354982 | val_mae_8=472.092 | epoch=0:00:02 | elapsed=0:00:57 | ETA max=0:04:28 | patience=12/25 | ETA no improvement=0:00:21
+[run_1] | Epoch 40/200 | val_loss=0.361092 | val_mae_8=454.154 | epoch=0:00:02 | elapsed=0:01:06 | ETA max=0:04:24 | patience=17/25 | ETA no improvement=0:00:13
+[run_1] | Epoch 45/200 | val_loss=0.375293 | val_mae_8=459.062 | epoch=0:00:02 | elapsed=0:01:14 | ETA max=0:04:13 | patience=22/25 | ETA no improvement=0:00:05
+
+Training finished
+Epochs: 47/200 | Duration: 0:01:17
+Best epoch: 22 | val_loss=0.316084 | val_mae_8=424.544
+
+Testing best checkpoint...
+Test results | test_loss=0.516286 | test_mae_8=495.285
+[2/2] Completed: run_1
+
+Experiment completed: learning_rate=0.001_dim_inner=64_num_layers=7
+
+Grid completed: 8_film_bond_degree_no_basis
