@@ -180,42 +180,29 @@ def flatten_summary(summary: dict) -> dict:
 
 
 def find_best(summaries: list[dict]) -> dict:
-
     complete = [
-        summary
-        for summary in summaries
+        summary for summary in summaries
         if summary["complete"]
     ]
 
-    metrics = sorted({
-        metric
-        for summary in complete
-        for metric in summary["statistics"]
-        if metric.startswith(("val_", "test_"))
-    })
+    if not complete:
+        return {}
 
-    best = {}
+    winner = min(
+        complete,
+        key=lambda summary:
+            summary["statistics"]["val_loss"]["mean"]
+    )
 
-    for metric in metrics:
-
-        candidates = [
-            summary
-            for summary in complete
-            if metric in summary["statistics"]
-        ]
-
-        winner = min(
-            candidates,
-            key=lambda summary:
-                summary["statistics"][metric]["mean"]
-        )
-
-        best[metric] = {
+    return {
+        metric: {
             "experiment": winner["experiment"],
-            **winner["statistics"][metric],
+            **statistics
         }
-
-    return best
+        for metric, statistics
+        in sorted(winner["statistics"].items())
+        if metric.startswith(("val_", "test_"))
+    }
 
 def save_csv(path: Path, rows: list[dict]):
 
